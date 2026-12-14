@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مركز تسنيم الطبي — كل التخصصات الطبية تحت سقف واحد</title>
+<meta name="description" content="مركز تسنيم الطبي: عيادات في جميع التخصصات، معمل تحاليل، وخدمات تمريضية في المركز أو في البيت.">
+<meta name="theme-color" content="#06382F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo-mark.png">
+<link rel="apple-touch-icon" href="logo-mark.png">
+<link rel="preload" href="fonts/alexandria-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="draftbar">نسخة تصميم أولية للمراجعة — البيانات المطلة <b>للتوضيح فقط</b> وفي انتظار بيانات المركز الحقيقية</div>
+
+<header class="hdr" id="hdr">
+  <div class="wrap in">
+    <a class="brand" href="index.html" aria-label="مركز تسنيم الطبي">
+      <img src="logo-mark-sm.png" alt="شعار مركز تسنيم الطبي">
+      <span class="tx"><b>مركز تسنيم الطبي</b><i>في جميع التخصصات الطبية</i></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+        <a href="index.html" class="on">الرئيسية</a>
+        <a href="specialties.html">التخصصات</a>
+        <a href="services.html">الخدمات</a>
+        <a href="about.html">عن المركز</a>
+        <a href="contact.html">تواصل</a>
+    </nav>
+    <span class="msg-ph" title="رابط صفحة المسنجر هيُضاف"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.2 0-9.4 3.9-9.4 8.7 0 2.6 1.2 4.9 3.1 6.5L4.6 21.4l3.9-1.2c1.1.3 2.3.5 3.5.5 5.2 0 9.4-3.9 9.4-8.7S17.2 2.6 12 2.6Zm4.9 12.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.9-2.3-4.9-4.3-.4-.8-.6-1.6-.4-2.2.1-.4.6-1 1-1.1.3-.1.7 0 .9.3l.7 1.4c.1.3 0 .5-.1.7l-.4.5c-.1.2-.1.4 0 .6.4.8 1.5 1.9 2.4 2.3.2.1.4 0 .6-.1l.5-.5c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.6.3.9Z"/></svg><span>ماسنجر — الرابط قريبًا</span></span>
+    <a class="btn btn--primary btn--sm" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز</span></a>
+    <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <div class="top">
+    <a class="brand" href="index.html">
+      <img src="logo-mark-sm.png" alt="مركز تسنيم الطبي">
+      <span class="tx"><b>مركز تسنيم الطبي</b></span>
+    </a>
+    <button class="close" id="close" aria-label="إغلاق">×</button>
+  </div>
+  <nav aria-label="التنقل">
+        <a href="index.html" class="on">الرئيسية</a>
+        <a href="specialties.html">التخصصات</a>
+        <a href="services.html">الخدمات</a>
+        <a href="about.html">عن المركز</a>
+        <a href="contact.html">تواصل</a>
+  </nav>
+  <div class="foot">
+    <a class="btn btn--primary" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
+    <a class="btn btn--ghost" href="tel:+201020110003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18C10.1 17.6 6.4 13.9 6 7.6A2.6 2.6 0 0 1 6.6 3Z"/></svg> اتصل بينا</a>
+    <div class="phones" style="margin-top:6px">
+      <div class="pn"><b dir="ltr">+20 102 011 0003</b><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
+      <div class="pn"><b dir="ltr">+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div>
+    </div>
+    <span class="msg-ph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.2 0-9.4 3.9-9.4 8.7 0 2.6 1.2 4.9 3.1 6.5L4.6 21.4l3.9-1.2c1.1.3 2.3.5 3.5.5 5.2 0 9.4-3.9 9.4-8.7S17.2 2.6 12 2.6Zm4.9 12.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.9-2.3-4.9-4.3-.4-.8-.6-1.6-.4-2.2.1-.4.6-1 1-1.1.3-.1.7 0 .9.3l.7 1.4c.1.3 0 .5-.1.7l-.4.5c-.1.2-.1.4 0 .6.4.8 1.5 1.9 2.4 2.3.2.1.4 0 .6-.1l.5-.5c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.6.3.9Z"/></svg><span>ماسنجر — الرابط قريبًا</span></span>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <span class="tag rv"><i></i> مركز طبي متخصص · <span class="ph">الحي — المدينة</span></span>
+      <h1 class="rv" style="--d:.06s">كل التخصصات الطبية<br><span class="it">تحت سقف واحد</span></h1>
+      <p class="lead rv" style="--d:.12s">عيادات في جميع التخصصات، معمل تحاليل، وخدمات تمريضية في المركز أو في البيت: كشف طوارئ، غيارات، حقن ومحاليل، رسم قلب، وزيارات منزلية.</p>
+      <div class="acts rv" style="--d:.18s">
+        <a class="btn btn--primary" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
+        <a class="btn btn--ghost" href="tel:+201020110003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18C10.1 17.6 6.4 13.9 6 7.6A2.6 2.6 0 0 1 6.6 3Z"/></svg> اتصل بينا</a>
+      </div>
+      <div class="micro rv" style="--d:.24s">
+        <span><i></i> مواعيد مرنة طول الأسبوع</span>
+        <span><i></i> تأكيد الحجز على واتساب</span>
+        <span><i></i> متابعة بعد الزيارة</span>
+      </div>
+    </div>
+    <div class="stage rv" style="--d:.1s">
+      <img src="logo.png" alt="شعار مركز تسنيم الطبي">
+      <div class="ecg" aria-hidden="true">
+        <svg viewBox="0 0 420 34" preserveAspectRatio="none"><path d="M0 20h96l10-9 9 18 10-24 11 15h44l8-6 9 12 8-8h205"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat rv">
+        <div class="num" data-count="15">١٥</div>
+        <div class="lb">تخصص طبي + معمل تحاليل</div>
+      </div>
+      <div class="stat rv">
+        <div class="num" data-count="12">١٢</div>
+        <div class="lb">سنة في خدمة المرضى</div>
+      </div>
+      <div class="stat rv">
+        <div class="num" data-count="20">٢٠</div>
+        <div class="lb">طبيب واستشاري</div>
+      </div>
+      <div class="stat rv">
+        <div class="num" data-count="98">٩٨</div>
+        <div class="lb">٪ رضا المرضى</div>
+      </div>
+    </div>
+    <p class="small rv" style="margin-top:16px">أرقام تقديرية للمراجعة — تُحدَّث ببيانات المركز الحقيقية.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">التخصصات</span>
+      <h2>خمسة عشر تخصص طبي، ومعمل تحاليل</h2>
+      <p class="lead">عيادات متخصصة تحت سقف واحد، عشان متحتاجش تتنقل بين أكتر من مكان.</p>
+    </div>
+    <div class="spec-grid">
+      <div class="spec rv" style="--d:0.00s"><span class="n">01</span><span class="t">باطنة</span></div>
+      <div class="spec rv" style="--d:0.04s"><span class="n">02</span><span class="t">نساء وتوليد</span></div>
+      <div class="spec rv" style="--d:0.08s"><span class="n">03</span><span class="t">أسنان</span></div>
+      <div class="spec rv" style="--d:0.12s"><span class="n">04</span><span class="t">جراحة عامة</span></div>
+      <div class="spec rv" style="--d:0.16s"><span class="n">05</span><span class="t">أطفال</span></div>
+      <div class="spec rv" style="--d:0.20s"><span class="n">06</span><span class="t">تغذية</span></div>
+    </div>
+    <div class="rv" style="margin-top:32px">
+      <a class="link-arrow" href="specialties.html">شوف كل التخصصات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="sec sec--band">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">الخدمات</span>
+      <h2>خدمات في المركز وفي البيت</h2>
+      <p class="lead">كشف طوارئ، غيارات، حقن ومحاليل، فحوصات، وجلسات تنفس — كلها في المركز، وفي بيتك كمان.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv">
+        <div class="top"><span class="idx">01</span><h3>كشف طوارئ</h3></div>
+        <ul>
+          <li><span class="tx">كشف طوارئ في المركز</span></li>
+        </ul>
+      </div>
+      <div class="svc rv">
+        <div class="top"><span class="idx">02</span><h3>غيارات وجروح</h3></div>
+        <ul>
+          <li><span class="tx">غيارات: صغير، وسط، كبير</span></li>
+          <li><span class="tx">إجراءات جراحية بسيطة: الخياطات، فتح الخراج، إزالة ظفر</span></li>
+        </ul>
+      </div>
+      <div class="svc rv">
+        <div class="top"><span class="idx">03</span><h3>حقن ومحاليل</h3></div>
+        <ul>
+          <li><span class="tx">تركيب المحلول العادي<span class="tagx">بروشتة</span></span></li>
+          <li><span class="tx">تركيب الحديد<span class="tagx">بروشتة</span></span></li>
+          <li><span class="tx">الحقن العضل والوريد<span class="tagx">بروشتة</span></span></li>
+        </ul>
+      </div>
+      <div class="svc rv">
+        <div class="top"><span class="idx">04</span><h3>رعاية في البيت</h3></div>
+        <ul>
+          <li><span class="tx">زيارات منزلية</span></li>
+          <li><span class="tx">زيارة طبيب</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="rv" style="margin-top:32px">
+      <a class="link-arrow" href="services.html">شوف كل الخدمات والتفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">إزاي تحجز</span>
+      <h2>ثلاث خطوات وبس</h2>
+      <p class="lead">من غير مكالمات طويلة ولا انتظار على التليفون.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>اختار الخدمة</h3><p>شوف الخدمة اللي محتاجها من قائمة الخدمات أو التخصصات.</p></div>
+      <div class="step rv" style="--d:.08s"><h3>ابعتلنا على واتساب</h3><p>ابعت اسمك، الخدمة، والوقت اللي يناسبك. وإحنا نرد عليك بسرعة.</p></div>
+      <div class="step rv" style="--d:.16s"><h3>استلم التأكيد</h3><p>هنتولى تأكيد الميعاد وكل التفاصيل قبل الزيارة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap in">
+    <div class="rv">
+      <h2>احجز ميعادك في دقيقة</h2>
+      <p>ابعتلنا على واتساب، وإحنا نأكد الميعاد والتفاصيل.</p>
+    </div>
+    <div class="acts rv">
+      <a class="btn btn--onDark" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
+      <a class="btn btn--onDark" href="tel:+201020110003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18C10.1 17.6 6.4 13.9 6 7.6A2.6 2.6 0 0 1 6.6 3Z"/></svg> اتصل بينا</a>
+      <a class="btn btn--onDark" href="tel:+201207093987"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18C10.1 17.6 6.4 13.9 6 7.6A2.6 2.6 0 0 1 6.6 3Z"/></svg> +20 120 709 3987</a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="logo-mark-sm.png" alt="مركز تسنيم الطبي">
+          <span class="tx"><b>مركز تسنيم الطبي</b><i>في جميع التخصصات الطبية</i></span>
+        </a>
+        <p class="about">عيادات في جميع التخصصات الطبية، معمل تحاليل، وخدمات تمريضية في المركز أو في البيت. رعاية قريبة، منك ومن بيتك.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <nav>
+          <a href="index.html">الرئيسية</a>
+          <a href="specialties.html">التخصصات</a>
+          <a href="services.html">الخدمات</a>
+          <a href="about.html">عن المركز</a>
+          <a href="contact.html">تواصل</a>
+        </nav>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <div class="cl">
+          <div class="phones">
+            <div class="pn"><b dir="ltr">+20 102 011 0003</b><a class="mini" href="tel:+201020110003">اتصال</a><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
+            <div class="pn"><b dir="ltr">+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div>
+          </div>
+          <a href="contact.html#rate">تقييمك للخدمة</a>
+          <span class="msg-ph" style="align-self:flex-start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.2 0-9.4 3.9-9.4 8.7 0 2.6 1.2 4.9 3.1 6.5L4.6 21.4l3.9-1.2c1.1.3 2.3.5 3.5.5 5.2 0 9.4-3.9 9.4-8.7S17.2 2.6 12 2.6Zm4.9 12.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.9-2.3-4.9-4.3-.4-.8-.6-1.6-.4-2.2.1-.4.6-1 1-1.1.3-.1.7 0 .9.3l.7 1.4c.1.3 0 .5-.1.7l-.4.5c-.1.2-.1.4 0 .6.4.8 1.5 1.9 2.4 2.3.2.1.4 0 .6-.1l.5-.5c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.6.3.9Z"/></svg><span>ماسنجر — الرابط قريبًا</span></span>
+          <span class="ph">العنوان بالتفصيل + رابط الخريطة</span>
+          <span class="ph">ساعات العمل الفعلية</span>
+        </div>
+      </div>
+    </div>
+    <div class="base">
+      <span>© ٢٠٢٦ مركز تسنيم الطبي — كل الحقوق محفوظة</span>
+      <span class="ph">نسخة تصميم أولية — غير منشورة</span>
+    </div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+</body>
+</html>

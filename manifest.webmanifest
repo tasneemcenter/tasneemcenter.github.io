@@ -1,0 +1,29 @@
+{
+  "name": "مركز تسنيم الطبي",
+  "short_name": "تسنيم",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F1F0EA",
+  "theme_color": "#0E8068",
+  "description": "مركز تسنيم الطبي — في جميع التخصصات الطبية",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
