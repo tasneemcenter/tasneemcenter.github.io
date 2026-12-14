@@ -168,7 +168,7 @@ html[data-ground="dark"] .hdr{background:rgba(11,21,18,.88)}
 .drawer nav{display:flex;flex-direction:column;padding-top:18px}
 .drawer nav a{font-family:var(--display);font-size:23px;padding:15px 0;border-bottom:1px solid var(--line-2)}
 .drawer .foot{margin-top:auto;padding:26px 0 34px;display:flex;flex-direction:column;gap:14px}
-.close{width:44px;height:44px;border:1px solid var(--line);background:transparent;border-radius:2px;font-size:20px;color:var(--ink);cursor:pointer}
+.close{width:44px;height:44px;border:1px solid var(--line);background:transparent;border-radius:2px;font-family:var(--body);font-size:22px;line-height:1;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(56px,7vw,104px) 0 clamp(48px,6vw,92px);position:relative;overflow:hidden}
