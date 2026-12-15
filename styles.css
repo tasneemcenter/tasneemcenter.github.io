@@ -526,7 +526,8 @@ html.dlg-open .hdr{backdrop-filter:none}
 
 /* ---------- band side ---------- */
 .band-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.band .band-note{font-size:13px;line-height:1.85;color:rgba(240,237,227,.66);max-width:38ch;margin:0}
+.band .band-note{font-size:14px;line-height:1.85;color:rgba(240,237,227,.84);max-width:40ch;margin:0;letter-spacing:.01em}
+@media (max-width:560px){.band .band-note{font-size:13.5px}}
 .btn.is-ph{opacity:.6;cursor:default;pointer-events:none}
 
 /* ---------- emergency ---------- */
