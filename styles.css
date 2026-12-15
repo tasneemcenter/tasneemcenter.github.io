@@ -584,3 +584,5 @@ html.dlg-open .hdr{backdrop-filter:none}
 @media (min-width:900px){.day-panels{max-width:900px}}
 .dl a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--gold-line)}
 .dl a:hover{border-bottom-color:var(--green)}
+.spec .tw{flex:1 1 auto;display:flex;flex-direction:column;gap:3px;min-width:0}
+.spec .tw .svc{font-family:var(--body);font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0}
