@@ -578,3 +578,5 @@ html.dlg-open .hdr{backdrop-filter:none}
 }
 #clinics{scroll-margin-top:96px}
 @media (min-width:900px){.day-panels{max-width:900px}}
+.dl a{color:var(--green);text-decoration:none;border-bottom:1px solid var(--gold-line)}
+.dl a:hover{border-bottom-color:var(--green)}
