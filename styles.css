@@ -653,3 +653,10 @@ h3,.h3{font-size:clamp(21px,1.95vw,25px)}
   .dr span{font-size:14px}
   .day-tab{font-size:14.5px}
 }
+
+/* ---------- ماسنجر: رابط حقيقي بدل العنصر المؤقت ---------- */
+a.msg-ph{color:var(--green);border:1px solid var(--gold-line);cursor:pointer;
+  transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease)}
+a.msg-ph svg{opacity:.9}
+a.msg-ph:hover{color:var(--ink);border-color:var(--gold);background:rgba(10,87,72,.05)}
+a.msg-ph:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
