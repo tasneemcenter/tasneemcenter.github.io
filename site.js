@@ -216,3 +216,64 @@
   }
 
 })();
+
+/* ---------- جدول العيادات: أيام + مواعيد التخصص في البانل ---------- */
+(function () {
+  var sched = document.querySelector('.sched');
+  if (sched) {
+    var tabs = [].slice.call(sched.querySelectorAll('.day-tab'));
+    var panels = [].slice.call(sched.querySelectorAll('.day-panel'));
+    var KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+    function show(key, focus) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-day') === key;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach(function (p) { p.classList.toggle('is-on', p.id === 'p-' + key); });
+      if (focus) {
+        var t = sched.querySelector('.day-tab[data-day="' + key + '"]');
+        if (t) t.focus();
+      }
+    }
+    sched.classList.add('js');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-day'), false); });
+      t.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(t), n = null;
+        if (e.key === 'ArrowLeft') n = tabs[(i + 1) % tabs.length];
+        if (e.key === 'ArrowRight') n = tabs[(i - 1 + tabs.length) % tabs.length];
+        if (e.key === 'Home') n = tabs[0];
+        if (e.key === 'End') n = tabs[tabs.length - 1];
+        if (n) { e.preventDefault(); show(n.getAttribute('data-day'), true); }
+      });
+    });
+    var today = KEYS[new Date().getDay()];
+    var pick = sched.querySelector('.day-tab[data-day="' + today + '"]') ? today : tabs[0].getAttribute('data-day');
+    show(pick, false);
+  }
+
+  var list = document.getElementById('dlgSched');
+  var wrap = document.getElementById('dlgSchedWrap');
+  if (list && wrap) {
+    var SCH = window.TSN_SCHED || {};
+    document.querySelectorAll('.spec[data-spec]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var name = b.getAttribute('data-spec') || '';
+        var lab = b.getAttribute('data-lab') === '1';
+        var rows = lab ? [] : (SCH[name] || []);
+        list.innerHTML = '';
+        rows.forEach(function (r) {
+          var li = document.createElement('li');
+          var d = document.createElement('span'); d.className = 'd'; d.textContent = r[0];
+          var n = document.createElement('span'); n.className = 'n'; n.textContent = r[1];
+          var t = document.createElement('span'); t.className = 't';
+          if (r[2]) { t.textContent = r[2]; } else { t.textContent = 'الوقت تحت التأكيد'; t.className = 't ph'; }
+          li.appendChild(d); li.appendChild(n); li.appendChild(t);
+          list.appendChild(li);
+        });
+        wrap.style.display = rows.length ? '' : 'none';
+      });
+    });
+  }
+})();

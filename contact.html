@@ -67,7 +67,7 @@
   <div class="wrap">
     <span class="eyebrow">تواصل</span>
     <h1>إحنا قريبين منك</h1>
-    <p class="lead">كلمنا على واتساب، اتصل بينا، أو ابعتلنا على ماسنجر — وإحنا نرد عليك بكل التفاصيل. العنوان وساعات العمل في انتظار بيانات المركز.</p>
+    <p class="lead">كلمنا على واتساب، اتصل بينا، أو ابعتلنا على ماسنجر — وإحنا نرد عليك بكل التفاصيل. العنوان وجدول العيادات تحت.</p>
     <div class="rule"></div>
   </div>
 </section>
@@ -77,10 +77,11 @@
       <dl class="dl rv">
         <div class="row"><dt>الرقم الأول</dt><dd><div class="phones"><div class="pn"><b dir="ltr">+20 102 011 0003</b><a class="mini" href="tel:+201020110003">اتصال</a><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div></div></dd></div>
         <div class="row"><dt>الرقم التاني</dt><dd><div class="phones"><div class="pn"><b dir="ltr">+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div></div></dd></div>
+        <div class="row"><dt>تليفون المركز</dt><dd><div class="phones"><div class="pn"><b dir="ltr">03 380 7204</b><a class="mini" href="tel:+2033807204">اتصال</a></div></div></dd></div>
         <div class="row"><dt>ماسنجر</dt><dd><span class="msg-ph"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.2 0-9.4 3.9-9.4 8.7 0 2.6 1.2 4.9 3.1 6.5L4.6 21.4l3.9-1.2c1.1.3 2.3.5 3.5.5 5.2 0 9.4-3.9 9.4-8.7S17.2 2.6 12 2.6Zm4.9 12.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.9-2.3-4.9-4.3-.4-.8-.6-1.6-.4-2.2.1-.4.6-1 1-1.1.3-.1.7 0 .9.3l.7 1.4c.1.3 0 .5-.1.7l-.4.5c-.1.2-.1.4 0 .6.4.8 1.5 1.9 2.4 2.3.2.1.4 0 .6-.1l.5-.5c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.6.3.9Z"/></svg><span>رابط الصفحة هيُضاف</span></span></dd></div>
         <div class="row"><dt>الطوارئ</dt><dd>كشف طوارئ ٢٤ ساعة، في المركز.</dd></div>
-        <div class="row"><dt>العنوان</dt><dd class="ph">العنوان بالتفصيل + رابط الخريطة</dd></div>
-        <div class="row"><dt>ساعات العمل</dt><dd class="ph">ساعات العمل الفعلية</dd></div>
+        <div class="row"><dt>العنوان</dt><dd>الإسكندرية — الحضرة الجديدة — مستشفى النزهة، خلف مسجد قدوس</dd></div>
+        <div class="row"><dt>مواعيد العيادات</dt><dd><a href="#clinics">جدول العيادات يوم بيوم</a> — كل المواعيد مساءً.</dd></div>
         <div class="row"><dt>زيارات منزلية</dt><dd class="ph">مواعيد الزيارات المنزلية</dd></div>
       </dl>
       <div class="acts rv" style="margin-top:26px;display:flex;gap:12px;flex-wrap:wrap">
@@ -91,10 +92,30 @@
     </div>
     <div class="map rv" style="--d:.1s">
       <div class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
-      <div class="note">مكان الخريطة محجوز لحد ما نستلم رابط Google Maps للعنوان.</div>
+      <div class="note">الإسكندرية — الحضرة الجديدة — مستشفى النزهة، خلف مسجد قدوس.<br>مكان الخريطة محجوز لحد ما نستلم رابط Google Maps.</div>
     </div>
   </div>
 </section>
+
+<section class="sec sec--tight" id="clinics">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">المواعيد</span>
+      <h2>جدول العيادات</h2>
+      <p class="lead">مواعيد الأطباء في المركز زي ما هي في جدول المركز، وكل المواعيد مساءً. اختار اليوم.</p>
+    </div>
+    <div class="sched rv" style="--d:.08s">
+      <div class="days" role="tablist" aria-label="أيام الأسبوع">
+        <button type="button" class="day-tab" role="tab" id="tab-sat" aria-controls="p-sat" aria-selected="false" data-day="sat" data-empty="0">السبت</button><button type="button" class="day-tab" role="tab" id="tab-sun" aria-controls="p-sun" aria-selected="false" data-day="sun" data-empty="1">الأحد</button><button type="button" class="day-tab" role="tab" id="tab-mon" aria-controls="p-mon" aria-selected="false" data-day="mon" data-empty="0">الاثنين</button><button type="button" class="day-tab" role="tab" id="tab-tue" aria-controls="p-tue" aria-selected="false" data-day="tue" data-empty="0">الثلاثاء</button><button type="button" class="day-tab" role="tab" id="tab-wed" aria-controls="p-wed" aria-selected="false" data-day="wed" data-empty="0">الأربعاء</button><button type="button" class="day-tab" role="tab" id="tab-thu" aria-controls="p-thu" aria-selected="false" data-day="thu" data-empty="0">الخميس</button><button type="button" class="day-tab" role="tab" id="tab-fri" aria-controls="p-fri" aria-selected="false" data-day="fri" data-empty="1">الجمعة</button>
+      </div>
+      <div class="day-panels">
+        <div class="day-panel" id="p-sat" role="tabpanel" aria-labelledby="tab-sat"><ul class="drows"><li><div class="dr"><b>د. ياسر محمود</b><span>باطنة</span></div><span class="tm">٢:٣٠ – ٤:٠٠ م</span></li><li><div class="dr"><b>د. آلاء رافت</b><span>تغذية</span></div><span class="tm">٤:٠٠ – ٦:٠٠ م</span></li><li><div class="dr"><b>د. ماريهام عزمي</b><span>أسنان</span></div><span class="tm">٦:٠٠ – ١٠:٠٠ م</span></li><li><div class="dr"><b>د. فاطمه جمال</b><span>نساء وتوليد</span></div><span class="tm">٥:٠٠ – ٧:٠٠ م</span></li><li><div class="dr"><b>د. زياد محمد</b><span>علاج طبيعي</span></div><span class="tm">٣:٠٠ – ٥:٠٠ م</span></li></ul></div><div class="day-panel" id="p-sun" role="tabpanel" aria-labelledby="tab-sun"><div class="day-empty">جدول اليوم ده لسه مجاش من المركز. <a href="https://wa.me/201020110003" target="_blank" rel="noopener">اسألنا على واتساب</a> وإحنا نأكدلك ميعاد.</div></div><div class="day-panel" id="p-mon" role="tabpanel" aria-labelledby="tab-mon"><ul class="drows"><li><div class="dr"><b>د. خليل السيد</b><span>باطنة</span></div><span class="tm ph">الوقت تحت التأكيد</span></li><li><div class="dr"><b>د. إيمان زايد</b><span>أنف وأذن وحنجرة</span></div><span class="tm ph">الوقت تحت التأكيد</span></li><li><div class="dr"><b>د. محمد رأفت</b><span>أطفال</span></div><span class="tm ph">الوقت تحت التأكيد</span></li><li><div class="dr"><b>د. باهر قنديل</b><span>أسنان</span></div><span class="tm ph">الوقت تحت التأكيد</span></li><li><div class="dr"><b>د. زياد رضا</b><span>علاج طبيعي</span></div><span class="tm ph">الوقت تحت التأكيد</span></li></ul></div><div class="day-panel" id="p-tue" role="tabpanel" aria-labelledby="tab-tue"><ul class="drows"><li><div class="dr"><b>د. ياسر محمود</b><span>باطنة</span></div><span class="tm">من ٢:٣٠ م</span></li><li><div class="dr"><b>د. ماريهام عزمي</b><span>أسنان</span></div><span class="tm">٢:٠٠ – ٦:٠٠ م</span></li><li><div class="dr"><b>د. سيد نجار</b><span>جراحة عامة</span></div><span class="tm">٨:٠٠ – ١٠:٠٠ م</span></li><li><div class="dr"><b>د. عصام فوده</b><span>أوعية دموية</span></div><span class="tm">٦:٠٠ – ٨:٠٠ م</span></li><li><div class="dr"><b>د. محمد عادل</b><span>علاج طبيعي</span></div><span class="tm">٢:٠٠ – ٤:٠٠ م</span></li><li><div class="dr"><b>د. نجلاء سليمان</b><span>نفسية وعصبية</span></div><span class="tm">٢:٠٠ – ٥:٠٠ م</span></li><li><div class="dr"><b>د. حسن جمعه</b><span>جلدية</span></div><span class="tm">١٠:٠٠ – ١٢:٠٠ م</span></li></ul></div><div class="day-panel" id="p-wed" role="tabpanel" aria-labelledby="tab-wed"><ul class="drows"><li><div class="dr"><b>د. خليل السيد</b><span>باطنة</span></div><span class="tm">٦:٠٠ – ٨:٠٠ م</span></li><li><div class="dr"><b>د. هند محمود</b><span>نساء وتوليد</span></div><span class="tm">٣:٠٠ – ٥:٠٠ م</span></li><li><div class="dr"><b>د. ماريهام عزمي</b><span>أسنان</span></div><span class="tm">٢:٠٠ – ٦:٠٠ م</span></li><li><div class="dr"><b>د. محمد رأفت</b><span>أطفال</span></div><span class="tm">٤:٠٠ – ٦:٠٠ م</span></li><li><div class="dr"><b>د. آلاء رافت</b><span>تغذية</span></div><span class="tm">١:٠٠ – ٣:٠٠ م</span></li><li><div class="dr"><b>د. عبد الغفار درغام</b><span>عظام</span></div><span class="tm">٧:٠٠ – ٩:٠٠ م</span></li><li><div class="dr"><b>د. إيمان زايد</b><span>أنف وأذن وحنجرة</span></div><span class="tm">٣:٠٠ – ٥:٠٠ م</span></li><li><div class="dr"><b>د. محمود عوض</b><span>مخ وأعصاب</span></div><span class="tm">٥:٠٠ – ٧:٠٠ م</span></li><li><div class="dr"><b>د. محمد عادل</b><span>علاج طبيعي</span></div><span class="tm">٢:٠٠ – ٤:٠٠ م</span></li><li><div class="dr"><b>د. آلاء نافع</b><span>رمد</span></div><span class="tm">٤:٠٠ – ٦:٠٠ م</span></li></ul></div><div class="day-panel" id="p-thu" role="tabpanel" aria-labelledby="tab-thu"><ul class="drows"><li><div class="dr"><b>د. ياسر محمود</b><span>باطنة</span></div><span class="tm">٣:٠٠ – ٥:٠٠ م</span></li><li><div class="dr"><b>د. ماريهام عزمي</b><span>أسنان</span></div><span class="tm">٦:٠٠ – ١٠:٠٠ م</span></li><li><div class="dr"><b>د. عمرو امين</b><span>رمد</span></div><span class="tm ph">الوقت تحت التأكيد</span></li><li><div class="dr"><b>د. شيماء جمال</b><span>نفسية وعصبية</span></div><span class="tm">٧:٠٠ – ٩:٠٠ م</span></li><li><div class="dr"><b>د. حسن جمعه</b><span>جلدية</span></div><span class="tm">١٠:٠٠ – ١٢:٠٠ م</span></li><li><div class="dr"><b>د. محمد</b><span>علاج طبيعي</span></div><span class="tm">٣:٠٠ – ٥:٠٠ م</span></li></ul></div><div class="day-panel" id="p-fri" role="tabpanel" aria-labelledby="tab-fri"><div class="day-empty">جدول اليوم ده لسه مجاش من المركز. <a href="https://wa.me/201020110003" target="_blank" rel="noopener">اسألنا على واتساب</a> وإحنا نأكدلك ميعاد.</div></div>
+      </div>
+    </div>
+    <p class="note sched-note">المواعيد اللي مكتوب عليها «الوقت تحت التأكيد» لسه مش واضحة في الجدول اللي وصلنا — كلمنا على واتساب نأكدلك. وجدول الجمعة والأحد لسه مجاش.</p>
+  </div>
+</section>
+
 <section class="sec sec--tight" id="rate">
   <div class="wrap">
     <div class="rate rv">
@@ -128,9 +149,9 @@
       <h3>المحتوى المطلوب قبل النشر</h3>
       <div class="s">كل بند هنا مطلوب في التصميم وله بديل جاهز فور وصول البيانات.</div>
       <ul>
-        <li><i></i> العنوان بالتفصيل + رابط الخريطة</li>
-        <li><i></i> ساعات العمل الفعلية</li>
-        <li><i></i> أسماء الأطباء وتخصصاتهم وصورهم</li>
+        <li><i></i> رابط خريطة Google للعنوان</li>
+        <li><i></i> جدول الجمعة والأحد، وتأكيد مواعيد الاثنين</li>
+        <li><i></i> صور الأطباء</li>
         <li><i></i> مواعيد الزيارات المنزلية</li>
         <li><i></i> روابط السوشيال ميديا (لو موجودة)</li>
       </ul>
@@ -182,11 +203,12 @@
           <div class="phones">
             <div class="pn"><b dir="ltr">+20 102 011 0003</b><a class="mini" href="tel:+201020110003">اتصال</a><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
             <div class="pn"><b dir="ltr">+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div>
+            <div class="pn"><b dir="ltr">03 380 7204</b><a class="mini" href="tel:+2033807204">اتصال</a></div>
           </div>
           <a href="contact.html#rate">تقييمك للخدمة</a>
+          <a href="contact.html#clinics">جدول العيادات</a>
           <span class="msg-ph" style="align-self:flex-start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.2 0-9.4 3.9-9.4 8.7 0 2.6 1.2 4.9 3.1 6.5L4.6 21.4l3.9-1.2c1.1.3 2.3.5 3.5.5 5.2 0 9.4-3.9 9.4-8.7S17.2 2.6 12 2.6Zm4.9 12.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.9-2.3-4.9-4.3-.4-.8-.6-1.6-.4-2.2.1-.4.6-1 1-1.1.3-.1.7 0 .9.3l.7 1.4c.1.3 0 .5-.1.7l-.4.5c-.1.2-.1.4 0 .6.4.8 1.5 1.9 2.4 2.3.2.1.4 0 .6-.1l.5-.5c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.6.3.9Z"/></svg><span>ماسنجر — الرابط قريبًا</span></span>
-          <span class="ph">العنوان بالتفصيل + رابط الخريطة</span>
-          <span class="ph">ساعات العمل الفعلية</span>
+          <span class="addr">الإسكندرية — الحضرة الجديدة — مستشفى النزهة، خلف مسجد قدوس</span>
         </div>
       </div>
     </div>
@@ -209,11 +231,16 @@
       <div class="dlg-sub">خدمات متاحة مع الزيارة</div>
       <div class="dlg-chips" id="dlgChips"></div>
     </div>
-    <p class="ph dlg-ph">أسماء الأطباء والمواعيد تُضاف بعد وصول بيانات المركز.</p>
+    <div class="dlg-sched-wrap" id="dlgSchedWrap">
+      <div class="dlg-sub">مواعيد العيادة</div>
+      <ul class="dlg-sched" id="dlgSched"></ul>
+      <a class="dlg-link" href="contact.html#clinics">جدول العيادات كامل</a>
+    </div>
     <a class="btn btn--primary dlg-cta" id="dlgWa" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز على واتساب</span></a>
   </div>
 </dialog>
 
+<script>window.TSN_SCHED={"باطنة": [["السبت", "د. ياسر محمود", "٢:٣٠ – ٤:٠٠ م"], ["الاثنين", "د. خليل السيد", ""], ["الثلاثاء", "د. ياسر محمود", "من ٢:٣٠ م"], ["الأربعاء", "د. خليل السيد", "٦:٠٠ – ٨:٠٠ م"], ["الخميس", "د. ياسر محمود", "٣:٠٠ – ٥:٠٠ م"]], "تغذية": [["السبت", "د. آلاء رافت", "٤:٠٠ – ٦:٠٠ م"], ["الأربعاء", "د. آلاء رافت", "١:٠٠ – ٣:٠٠ م"]], "أسنان": [["السبت", "د. ماريهام عزمي", "٦:٠٠ – ١٠:٠٠ م"], ["الاثنين", "د. باهر قنديل", ""], ["الثلاثاء", "د. ماريهام عزمي", "٢:٠٠ – ٦:٠٠ م"], ["الأربعاء", "د. ماريهام عزمي", "٢:٠٠ – ٦:٠٠ م"], ["الخميس", "د. ماريهام عزمي", "٦:٠٠ – ١٠:٠٠ م"]], "نساء وتوليد": [["السبت", "د. فاطمه جمال", "٥:٠٠ – ٧:٠٠ م"], ["الأربعاء", "د. هند محمود", "٣:٠٠ – ٥:٠٠ م"]], "علاج طبيعي": [["السبت", "د. زياد محمد", "٣:٠٠ – ٥:٠٠ م"], ["الاثنين", "د. زياد رضا", ""], ["الثلاثاء", "د. محمد عادل", "٢:٠٠ – ٤:٠٠ م"], ["الأربعاء", "د. محمد عادل", "٢:٠٠ – ٤:٠٠ م"], ["الخميس", "د. محمد", "٣:٠٠ – ٥:٠٠ م"]], "أنف وأذن وحنجرة": [["الاثنين", "د. إيمان زايد", ""], ["الأربعاء", "د. إيمان زايد", "٣:٠٠ – ٥:٠٠ م"]], "أطفال": [["الاثنين", "د. محمد رأفت", ""], ["الأربعاء", "د. محمد رأفت", "٤:٠٠ – ٦:٠٠ م"]], "جراحة عامة": [["الثلاثاء", "د. سيد نجار", "٨:٠٠ – ١٠:٠٠ م"]], "أوعية دموية": [["الثلاثاء", "د. عصام فوده", "٦:٠٠ – ٨:٠٠ م"]], "نفسية وعصبية": [["الثلاثاء", "د. نجلاء سليمان", "٢:٠٠ – ٥:٠٠ م"], ["الخميس", "د. شيماء جمال", "٧:٠٠ – ٩:٠٠ م"]], "جلدية": [["الثلاثاء", "د. حسن جمعه", "١٠:٠٠ – ١٢:٠٠ م"], ["الخميس", "د. حسن جمعه", "١٠:٠٠ – ١٢:٠٠ م"]], "عظام": [["الأربعاء", "د. عبد الغفار درغام", "٧:٠٠ – ٩:٠٠ م"]], "مخ وأعصاب": [["الأربعاء", "د. محمود عوض", "٥:٠٠ – ٧:٠٠ م"]], "رمد": [["الأربعاء", "د. آلاء نافع", "٤:٠٠ – ٦:٠٠ م"], ["الخميس", "د. عمرو امين", ""]]};</script>
 <script src="site.js"></script>
 </body>
 </html>

@@ -531,3 +531,49 @@ html.dlg-open .hdr{backdrop-filter:none}
 
 /* ---------- emergency ---------- */
 .em-sub{margin-top:8px;font-size:14.5px;line-height:1.8;color:var(--ink-2);font-weight:400}
+
+/* ---------- جدول العيادات ---------- */
+.sched{margin-top:30px}
+.days{display:flex;flex-wrap:wrap;gap:8px}
+.day-tab{font:inherit;font-family:var(--body);font-size:13.5px;font-weight:500;color:var(--ink-2);background:var(--card);
+  border:1px solid var(--line);border-radius:2px;padding:9px 15px;cursor:pointer;
+  transition:background .3s var(--ease),border-color .3s var(--ease),color .3s var(--ease)}
+.day-tab:hover{border-color:var(--gold-line);color:var(--ink)}
+.day-tab:focus-visible{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(169,139,79,.22)}
+.day-tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:var(--paper)}
+.day-tab[data-empty="1"]{color:var(--ink-3);background:none;border-style:dashed}
+.day-tab[data-empty="1"][aria-selected="true"]{background:var(--paper-3);border-color:var(--line);border-style:dashed;color:var(--ink-2)}
+.day-panels{margin-top:20px;border-top:1px solid var(--line)}
+.sched.js .day-panel{display:none}
+.sched.js .day-panel.is-on{display:block}
+.sched:not(.js) .days{display:none}
+.sched:not(.js) .day-panel{border-bottom:1px solid var(--line);padding-bottom:12px}
+.drows{list-style:none;margin:0;padding:0}
+.drows li{display:flex;align-items:baseline;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line-2)}
+.drows li:last-child{border-bottom:0}
+.dr{flex:1 1 auto;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
+.dr b{font-family:var(--display);font-size:15.5px;font-weight:600;color:var(--ink)}
+.dr span{font-size:12.5px;color:var(--ink-3)}
+.tm{font-size:13.5px;color:var(--ink-2);white-space:nowrap}
+.tm.ph{font-size:12.5px}
+.day-empty{padding:26px 2px;font-size:14.5px;color:var(--ink-3)}
+.day-empty a{color:var(--green);border-bottom:1px solid var(--gold-line)}
+.sched-note{margin-top:22px;font-size:12.5px;color:var(--ink-3);max-width:62ch;line-height:1.75}
+.ftr .cl .addr{font-size:13px;color:var(--ink-3);max-width:26ch;line-height:1.7}
+.dlg-sched-wrap{margin-top:4px}
+.dlg-sched{list-style:none;margin:10px 0 0;padding:0;max-height:36vh;overflow:auto}
+.dlg-sched li{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line-2)}
+.dlg-sched .d{font-size:11.5px;color:var(--gold);min-width:54px}
+.dlg-sched .n{flex:1 1 auto;font-family:var(--display);font-size:14px;color:var(--ink)}
+.dlg-sched .t{white-space:nowrap;color:var(--ink-2);font-size:12.5px}
+.dlg-link{display:inline-block;margin-top:14px;font-size:13px;color:var(--green);border-bottom:1px solid var(--gold-line)}
+@media (max-width:560px){
+  .drows li{gap:10px;padding:12px 0}
+  .dr{gap:4px 10px}
+  .dr b{font-size:14.5px}
+  .tm{font-size:12.5px}
+  .day-tab{font-size:12.5px;padding:8px 12px}
+  .dlg-sched .d{min-width:46px}
+}
+#clinics{scroll-margin-top:96px}
+@media (min-width:900px){.day-panels{max-width:900px}}
