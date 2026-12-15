@@ -179,6 +179,8 @@
       document.body.classList.add('dlg-open');
       document.documentElement.classList.add('dlg-open');
       if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
+      var pn = dlg.querySelector('.dlg-in');
+      if (pn) pn.focus();
     }
     document.querySelectorAll('.spec[data-spec]').forEach(function (b) {
       b.addEventListener('click', function () { openSpec(b); });
