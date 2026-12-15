@@ -660,3 +660,91 @@ a.msg-ph{color:var(--green);border:1px solid var(--gold-line);cursor:pointer;
 a.msg-ph svg{opacity:.9}
 a.msg-ph:hover{color:var(--ink);border-color:var(--gold);background:rgba(10,87,72,.05)}
 a.msg-ph:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- type scale: step two — bigger, wider on a phone ---------- */
+body{font-size:19.5px}
+.lead{font-size:clamp(19px,1.55vw,22px)}
+.small{font-size:16.5px}
+.eyebrow{font-size:13px}
+h1,.h1{font-size:clamp(32px,6.6vw,56px)}
+h2,.h2{font-size:clamp(27px,3.1vw,44px)}
+h3,.h3{font-size:clamp(23px,2.1vw,28px)}
+.phead h1{font-size:clamp(38px,5vw,66px)}
+.btn{font-size:17px}
+.btn--sm{font-size:16px}
+.spec .t{font-size:22px}
+.spec .tw .svc{font-size:14.5px}
+.svc h3{font-size:clamp(25px,2.4vw,31px)}
+.svc li{font-size:18.5px}
+.em h3{font-size:clamp(26px,2.6vw,34px)}
+.em .s,.em-sub{font-size:17px}
+.band h2{font-size:clamp(32px,3.8vw,50px)}
+.band p{font-size:18.5px}
+.band .band-note{font-size:17px}
+.dl dt{font-size:14.5px}
+.dl dd{font-size:19px}
+.phones .pn{font-size:18px}
+.step h3{font-size:24px}
+.step p{font-size:18px}
+.prose p{font-size:19.5px}
+.stat .lb{font-size:15.5px}
+.stat .lbl{font-size:clamp(19px,1.7vw,24px)}
+.checklist li{font-size:17px}
+.checklist .s{font-size:16px}
+.ftr p.about{font-size:16px}
+.ftr nav a,.ftr .cl a{font-size:16.5px}
+.ftr .cl{font-size:16.5px}
+.ftr .base{font-size:13.5px}
+.act{font-size:14px}
+.svc-act{font-size:15.5px}
+.dlg-t{font-size:clamp(27px,2.9vw,36px)}
+.dlg-sched .n{font-size:19px}
+.dlg-sched .t{font-size:18px}
+.dlg-sched .d{font-size:14px}
+.tm{font-size:19px}
+.dr b{font-size:19px}
+.dr span{font-size:15px}
+.day-tab{font-size:16px}
+.sched-note{font-size:14px}
+@media (max-width:560px){
+  :root{--pad:13px}
+  body{font-size:19.5px;line-height:1.8}
+  .lead{font-size:19px;line-height:1.8}
+  .sec-head,.sec-head .lead,.phead .lead,.hero .lead{max-width:none}
+  .phead h1{font-size:clamp(36px,11vw,48px);max-width:none}
+  h1,.h1{font-size:clamp(34px,10.5vw,46px)}
+  h2,.h2{font-size:clamp(29px,9vw,40px)}
+  h3,.h3{font-size:25px}
+  .svc h3{font-size:27px}
+  .svc li{font-size:19px}
+  .spec .t{font-size:22.5px}
+  .spec .tw .svc{font-size:15px}
+  .tm{font-size:22px}
+  .dr b{font-size:20px}
+  .dr span{font-size:15.5px}
+  .day-tab{font-size:16px}
+  .band h2{font-size:33px}
+  .band p{font-size:19px}
+  .band .band-note{font-size:16.5px}
+  .btn{font-size:17.5px}
+  .svc-act{font-size:16.5px}
+  .dl dd{font-size:19.5px}
+  .phones .pn{font-size:18.5px}
+  .prose p{font-size:19.5px}
+  .sched-note{font-size:15px}
+  .dlg-t{font-size:30px}
+  .dlg-sched .n{font-size:20px}
+  .dlg-sched .t{font-size:19px}
+  .stat .num{font-size:40px}
+  .stat .lbl{font-size:21px}
+  .stat .lb{font-size:15.5px}
+  .draftbar{font-size:12px}
+  .ftr .grid{gap:32px}
+}
+@media (max-width:560px){
+  /* كارت الطوارئ على الموبايل: نفس شكل باقي الكروت — صورة بعرض الكارت */
+  .em{display:block}
+  .em .em-fig{width:100%;height:auto;margin-bottom:20px}
+  .em .l{margin-bottom:18px}
+  .em .btn{width:100%}
+}
