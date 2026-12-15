@@ -586,3 +586,55 @@ html.dlg-open .hdr{backdrop-filter:none}
 .dl a:hover{border-bottom-color:var(--green)}
 .spec .tw{flex:1 1 auto;display:flex;flex-direction:column;gap:3px;min-width:0}
 .spec .tw .svc{font-family:var(--body);font-size:12px;font-weight:400;color:var(--ink-3);letter-spacing:0}
+
+/* ---------- type scale: one clear step up ---------- */
+body{font-size:18px}
+.lead{font-size:clamp(17.5px,1.45vw,20.5px)}
+.small{font-size:15.5px}
+.eyebrow{font-size:12.5px}
+h3,.h3{font-size:clamp(21px,1.95vw,25px)}
+.btn{font-size:16px}
+.btn--sm{font-size:15px}
+.spec .t{font-size:20.5px}
+.spec .tw .svc{font-size:13.5px}
+.svc h3{font-size:clamp(22px,2.1vw,27px)}
+.svc li{font-size:17px}
+.svc .idx{font-size:12px}
+.em h3{font-size:clamp(24px,2.4vw,32px)}
+.em .s{font-size:15.5px}
+.band h2{font-size:clamp(30px,3.6vw,48px)}
+.band p{font-size:17px}
+.band .band-note{font-size:15.5px}
+.dl dt{font-size:13.5px}
+.dl dd{font-size:17.5px}
+.phones .pn{font-size:17px}
+.step h3{font-size:23px}
+.step p{font-size:16.5px}
+.prose p{font-size:18px}
+.stat .lb{font-size:15px}
+.checklist li{font-size:15.5px}
+.checklist .s{font-size:15px}
+.ftr p.about{font-size:15.5px}
+.ftr nav a,.ftr .cl a{font-size:16px}
+.ftr .cl{font-size:16px}
+.ftr .base{font-size:13.5px}
+.act{font-size:13.5px}
+.svc-act{font-size:14.5px}
+.dlg-t{font-size:clamp(25px,2.7vw,34px)}
+.dlg-sched .d{font-size:13px}
+.dlg-sched .n{font-size:17px}
+.dlg-sched .t{font-size:16.5px}
+@media (max-width:560px){
+  body{font-size:17.5px}
+  .spec .t{font-size:19px}
+  .svc li{font-size:16.5px}
+  .band .band-note{font-size:15px}
+  .dl dd{font-size:17px}
+  .phones .pn{font-size:16.5px}
+  .svc h3{font-size:22px}
+  .em h3{font-size:24px}
+}
+.svc-fig{margin:0 0 24px}
+.svc-fig img{display:block;width:100%;height:auto;border-radius:var(--r)}
+.em-fig{width:104px;height:auto;flex:0 0 auto;border-radius:2px}
+@media (max-width:560px){.em-fig{width:76px}}
