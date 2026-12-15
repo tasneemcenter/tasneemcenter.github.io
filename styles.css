@@ -202,10 +202,11 @@ html[data-ground="dark"] .hdr{background:rgba(11,21,18,.88)}
 
 /* ---------- stats ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:clamp(24px,3vw,40px) clamp(12px,2vw,28px);border-inline-start:1px solid var(--line)}
+.stat{padding:clamp(24px,3vw,40px) clamp(12px,2vw,28px);border-inline-start:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end}
 .stat:first-child{border-inline-start:0}
 .stat .num{font-family:var(--display);font-size:clamp(29px,3vw,42px);line-height:1.05;color:var(--green);font-weight:600;direction:ltr;unicode-bidi:isolate;text-align:right}
 .stat .lb{margin-top:12px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.stat .lbl{font-family:var(--display);font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--green);font-weight:600}
 
 /* ---------- specialties list ---------- */
 .spec-grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,4vw,56px);border-top:1px solid var(--line)}
@@ -254,6 +255,8 @@ html[data-ground="dark"] .hdr{background:rgba(11,21,18,.88)}
 .waffle i{aspect-ratio:1;background:var(--line-2);border-radius:1px;transition:background .8s var(--ease)}
 .waffle i.f{background:var(--green)}
 .waffle-card .cap{margin-top:20px;font-size:13px;color:var(--ink-3)}
+.spec-mini{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}
+.spec-mini span{padding:8px 0;border-bottom:1px solid var(--line-2);font-size:13px;color:var(--ink-2)}
 
 /* ---------- placeholders ---------- */
 .ph{color:var(--ink-3);border-bottom:1px dashed var(--gold-line)}
