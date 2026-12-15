@@ -213,43 +213,36 @@ h4{font-size:19px;line-height:1.4}
 
 /* hero visual */
 .hero-vis{position:relative;isolation:isolate;width:100%;aspect-ratio:4/4.4}
+/* the logo sits straight on the page ground — no panel, no box, no card */
 .hero-panel{
-  position:absolute;inset:0;border-radius:var(--r-xl);overflow:hidden;
-  background:
-    radial-gradient(120% 90% at 80% 0%, rgba(75,67,232,.16), rgba(75,67,232,0) 60%),
-    radial-gradient(100% 80% at 10% 100%, rgba(22,137,167,.20), rgba(22,137,167,0) 62%),
-    linear-gradient(160deg,#F2F8F7 0%,#EAF1FB 100%);
-  border:1px solid rgba(24,35,46,.06);
-  box-shadow:var(--sh-3);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(10px,2vw,20px);
-  padding:clamp(18px,3vw,34px);
-}
-.hero-panel .dots{
   position:absolute;inset:0;
-  background-image:radial-gradient(rgba(24,35,46,.10) 1px, transparent 1px);
-  background-size:22px 22px;opacity:.55;
-  mask-image:radial-gradient(circle at 50% 45%, #000 30%, transparent 78%);
-  -webkit-mask-image:radial-gradient(circle at 50% 45%, #000 30%, transparent 78%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(8px,1.8vw,18px);
 }
 .hero-panel .mark{
-  position:relative;flex:none;width:min(72%,340px);filter:drop-shadow(0 26px 40px rgba(24,35,46,.16));
-  animation:floaty 9s var(--ease) infinite alternate;
+  position:relative;flex:none;width:min(72%,340px);
+  filter:drop-shadow(0 18px 30px rgba(24,35,46,.14));
+  animation:logoLife 8.5s ease-in-out infinite;
 }
-/* the original full logo, untouched colours, sitting straight on the panel */
-.hero-panel .mark.logo-full{width:min(82%,380px);filter:drop-shadow(0 18px 30px rgba(24,35,46,.10))}
-@keyframes floaty{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+/* the original full logo, untouched colours */
+.hero-panel .mark.logo-full{width:min(86%,410px);filter:drop-shadow(0 16px 26px rgba(24,35,46,.12))}
+@keyframes logoLife{
+  0%{transform:translateY(-7px) scale(1)}
+  50%{transform:translateY(7px) scale(1.018)}
+  100%{transform:translateY(-7px) scale(1)}
+}
 .hero-panel .pulse{
-  position:static;flex:none;width:min(64%,290px);height:46px;color:var(--green);opacity:.65
+  position:static;flex:none;width:min(70%,310px);height:46px;color:var(--green);opacity:.8
 }
-.hero-panel .pulse path{
-  stroke-dasharray:100;stroke-dashoffset:100;
-  animation:ecg 7.5s linear infinite;
+/* a live monitor line: the trace is always there, and a pulse keeps travelling along it */
+.hero-panel .pulse .base{opacity:.45}
+.hero-panel .pulse .spark{
+  stroke-dasharray:14 86;
+  animation:ecgTravel 3.4s linear infinite;
 }
-@keyframes ecg{
-  0%{stroke-dashoffset:100}
-  58%{stroke-dashoffset:0}
-  100%{stroke-dashoffset:-100}
+@keyframes ecgTravel{
+  from{stroke-dashoffset:100}
+  to{stroke-dashoffset:0}
 }
 .float-card{
   position:absolute;z-index:2;display:flex;align-items:center;gap:12px;
@@ -259,7 +252,9 @@ h4{font-size:19px;line-height:1.4}
 .float-card .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
 .float-card .ic svg{width:20px;height:20px}
 .float-card small{display:block;font-size:13px;font-weight:400;color:var(--muted);line-height:1.4}
-.fc-1{top:-18px;right:-14px}
+.fc-1{top:1%;right:-10px;animation:drift 8s ease-in-out infinite alternate}
+.fc-2{animation:drift 10s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
 .fc-1 .ic{background:var(--green-l);color:var(--green-d)}
 .fc-2{bottom:30px;left:-22px}
 .fc-2 .ic{background:var(--purple-l);color:var(--purple)}
@@ -703,5 +698,5 @@ h4{font-size:19px;line-height:1.4}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
   .rv{opacity:1;transform:none}
-  .hero-panel .pulse path{stroke-dashoffset:0}
+  .hero-panel .pulse .spark{animation:none;stroke-dasharray:none}
 }
