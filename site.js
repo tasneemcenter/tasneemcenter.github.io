@@ -154,12 +154,9 @@
   if (dlg) {
     var dT = document.getElementById('dlgT'),
         dLead = document.getElementById('dlgLead'),
-        dChips = document.getElementById('dlgChips'),
-        dMore = document.getElementById('dlgMore'),
         dWa = document.getElementById('dlgWa'),
         dKick = document.getElementById('dlgKicker'),
         opener = null;
-    var CHIPS = ['غيارات وجروح', 'حقن ومحاليل', 'رسم قلب وقياسات', 'تركيب المحاليل والقساطر', 'زيارات منزلية'];
 
     function openSpec(btn) {
       var name = btn.getAttribute('data-spec') || '';
@@ -167,13 +164,14 @@
       opener = btn;
       dT.textContent = name;
       dKick.textContent = lab ? 'المعمل' : 'التخصص';
-      dLead.textContent = lab
-        ? 'معمل تحاليل داخل المركز، عشان تعمل التحليل وتاخد رأي التخصص في نفس المكان.'
-        : 'كشف في تخصص ' + name + '، ومعمل التحاليل في نفس المكان. ولو مش قادر تتحرك، الزيارة المنزلية متاحة.';
-      dMore.style.display = lab ? 'none' : '';
-      if (!lab) {
-        dChips.innerHTML = '';
-        CHIPS.forEach(function (c) { var el = document.createElement('span'); el.textContent = c; dChips.appendChild(el); });
+      /* العيادة: عنوان التخصص + الأطباء والمواعيد + الحجز. مفيش وصف ولا خدمات.
+         المعمل هو الوحيد اللي بيفضل فيه سطر تعريف، لأنه مفيش له جدول عيادات. */
+      if (lab) {
+        dLead.textContent = 'معمل تحاليل داخل المركز، عشان تعمل التحليل وتاخد رأي التخصص في نفس المكان.';
+        dLead.style.display = '';
+      } else {
+        dLead.textContent = '';
+        dLead.style.display = 'none';
       }
       dWa.setAttribute('href', btn.getAttribute('data-wa') || '#');
       document.body.classList.add('dlg-open');
