@@ -4,34 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الخدمات — مركز تسنيم الطبي</title>
-<meta name="description" content="كشف طوارئ، غيارات، حقن ومحاليل، فحوصات، جلسات تنفس، وزيارات منزلية.">
-<meta name="theme-color" content="#06382F">
+<meta name="description" content="كشف طوارئ، غيارات وجروح، كانيولا وحقن ومحاليل، اختبار حساسية، فحوصات وجلسات تنفس، ورعاية في البيت.">
+<meta name="theme-color" content="#16856F">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo-mark.png">
 <link rel="apple-touch-icon" href="logo-mark.png">
-<link rel="preload" href="fonts/alexandria-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<div class="draftbar">نسخة تصميم أولية للمراجعة — البيانات المطلة <b>للتوضيح فقط</b> وفي انتظار بيانات المركز الحقيقية</div>
-
 <header class="hdr" id="hdr">
-  <div class="wrap in">
+  <div class="wrap hdr-grid">
     <a class="brand" href="index.html" aria-label="مركز تسنيم الطبي">
-      <img src="logo-mark-sm.png" alt="شعار مركز تسنيم الطبي">
+      <img src="logo-mark-sm.png" alt="شعار مركز تسنيم الطبي" width="44" height="44">
       <span class="tx"><b>مركز تسنيم الطبي</b><i>في جميع التخصصات الطبية</i></span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">
         <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن المركز</a>
         <a href="specialties.html">التخصصات</a>
         <a href="services.html" class="on">الخدمات</a>
-        <a href="about.html">عن المركز</a>
+        <a href="homecare.html">الرعاية المنزلية</a>
         <a href="contact.html">تواصل</a>
     </nav>
-    <a class="btn btn--primary btn--sm" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز</span></a>
+    <a class="btn btn--primary btn--sm" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز ميعادك</span></a>
     <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
   </div>
 </header>
@@ -39,24 +38,25 @@
 <div class="drawer" id="drawer">
   <div class="top">
     <a class="brand" href="index.html">
-      <img src="logo-mark-sm.png" alt="مركز تسنيم الطبي">
+      <img src="logo-mark-sm.png" alt="مركز تسنيم الطبي" width="44" height="44">
       <span class="tx"><b>مركز تسنيم الطبي</b></span>
     </a>
     <button class="close" id="close" aria-label="إغلاق">×</button>
   </div>
   <nav aria-label="التنقل">
         <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن المركز</a>
         <a href="specialties.html">التخصصات</a>
         <a href="services.html" class="on">الخدمات</a>
-        <a href="about.html">عن المركز</a>
+        <a href="homecare.html">الرعاية المنزلية</a>
         <a href="contact.html">تواصل</a>
   </nav>
   <div class="foot">
     <a class="btn btn--primary" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
     <a class="btn btn--ghost" href="tel:+201020110003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18C10.1 17.6 6.4 13.9 6 7.6A2.6 2.6 0 0 1 6.6 3Z"/></svg> اتصل بينا</a>
-    <div class="phones" style="margin-top:6px">
-      <div class="pn"><b dir="ltr">+20 102 011 0003</b><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
-      <div class="pn"><b dir="ltr">+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div>
+    <div class="phones" style="margin-top:8px">
+      <div class="pn"><b>+20 102 011 0003</b><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
+      <div class="pn"><b>+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div>
     </div>
   </div>
 </div>
@@ -69,134 +69,157 @@
     <div class="rule"></div>
   </div>
 </section>
-<section class="sec" style="padding-top:clamp(28px,3vw,44px)">
+<section class="sec" style="padding-top:clamp(24px,3vw,40px)">
   <div class="wrap">
-    <div style="margin-bottom:clamp(28px,3.4vw,44px)">
-      <div class="em rv">
+    <div class="rv" style="margin-bottom:clamp(22px,3vw,34px)">
+      <div class="em">
+        <div class="l">
+          <h3>كشف طوارئ ٢٤ ساعة</h3>
+          <p class="em-sub">على مدار اليوم، من غير ميعاد.</p>
+          <a class="btn btn--light" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
+        </div>
         <img class="em-fig" src="img/svc-01-emergency.png" alt="رسم توضيحي لكشف الطوارئ" width="1200" height="800" loading="lazy" decoding="async">
-        <div class="l"><h3>كشف طوارئ ٢٤ ساعة</h3><p class="em-sub">على مدار اليوم.</p></div>
-        <a class="btn btn--primary btn--sm" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
       </div>
     </div>
     <div class="svc-grid">
-      <div class="svc rv">
-        <div class="top"><span class="idx">02</span><h3>غيارات وجروح</h3></div>
+      <article class="svc rv">
         <figure class="svc-fig"><img src="img/svc-02-wounds.png" alt="رسم توضيحي للغيارات والجروح" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <ul>
-          <li><span class="tx">غيارات: صغير، وسط، كبير</span></li>
-          <li><span class="tx">غيارات جروح السكري</span></li>
-          <li><span class="tx">إجراءات جراحية بسيطة: الخياطات، فتح الخراج، إزالة ظفر عادي، إزالة ظفر غائر</span></li>
-        </ul>
-        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%BA%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%AC%D8%B1%D9%88%D8%AD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: غيارات وجروح</span></a>
-      </div>
-      <div class="svc rv">
-        <div class="top"><span class="idx">03</span><h3>تركيب الكانيولا</h3></div>
+        <div class="body">
+          <div class="top"><span class="idx">٠٢</span><h3>غيارات وجروح</h3></div>
+          <ul><li><span>غيارات: صغير، وسط، كبير</span></li><li><span>غيارات جروح السكري</span></li><li><span>إجراءات جراحية بسيطة: الخياطات، فتح الخراج، إزالة ظفر عادي، إزالة ظفر غائر</span></li></ul>
+          <div class="foot">
+            <a class="link-arrow" href="services.html">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%BA%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%AC%D8%B1%D9%88%D8%AD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز</a>
+          </div>
+        </div>
+      </article>
+      <article class="svc rv">
         <figure class="svc-fig"><img src="img/svc-06-cannula.png" alt="رسم توضيحي لتركيب الكانيولا" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <ul>
-          <li><span class="tx">تركيب القساطر والكانيولات</span></li>
-        </ul>
-        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%A7%D9%84%D9%83%D8%A7%D9%86%D9%8A%D9%88%D9%84%D8%A7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: تركيب الكانيولا</span></a>
-      </div>
-      <div class="svc rv">
-        <div class="top"><span class="idx">04</span><h3>إعطاء الحقن العضل والوريد</h3></div>
+        <div class="body">
+          <div class="top"><span class="idx">٠٣</span><h3>تركيب الكانيولا</h3></div>
+          <ul><li><span>تركيب القساطر والكانيولات</span></li></ul>
+          <div class="foot">
+            <a class="link-arrow" href="services.html">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%A7%D9%84%D9%83%D8%A7%D9%86%D9%8A%D9%88%D9%84%D8%A7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز</a>
+          </div>
+        </div>
+      </article>
+      <article class="svc rv">
         <figure class="svc-fig"><img src="img/svc-07-injection.png" alt="رسم توضيحي لإعطاء الحقن" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <ul>
-          <li><span class="tx">الحقن العضل<span class="tagx">بروشتة</span></span></li>
-          <li><span class="tx">الحقن الوريد<span class="tagx">بروشتة</span></span></li>
-        </ul>
-        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%A5%D8%B9%D8%B7%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%82%D9%86%20%D8%A7%D9%84%D8%B9%D8%B6%D9%84%20%D9%88%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%AF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: إعطاء الحقن العضل والوريد</span></a>
-      </div>
-      <div class="svc rv">
-        <div class="top"><span class="idx">05</span><h3>تركيب المحاليل</h3></div>
+        <div class="body">
+          <div class="top"><span class="idx">٠٤</span><h3>إعطاء الحقن العضل والوريد</h3></div>
+          <ul><li><span>الحقن العضل (بروشتة)</span></li><li><span>الحقن الوريد (بروشتة)</span></li></ul>
+          <div class="foot">
+            <a class="link-arrow" href="services.html">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%A5%D8%B9%D8%B7%D8%A7%D8%A1%20%D8%A7%D9%84%D8%AD%D9%82%D9%86%20%D8%A7%D9%84%D8%B9%D8%B6%D9%84%20%D9%88%D8%A7%D9%84%D9%88%D8%B1%D9%8A%D8%AF" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز</a>
+          </div>
+        </div>
+      </article>
+      <article class="svc rv">
         <figure class="svc-fig"><img src="img/svc-08-fluids.png" alt="رسم توضيحي لتركيب المحاليل" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <ul>
-          <li><span class="tx">تركيب المحلول العادي<span class="tagx">بروشتة</span></span></li>
-          <li><span class="tx">تركيب الحديد<span class="tagx">بروشتة</span></span></li>
-        </ul>
-        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84%D9%8A%D9%84" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: تركيب المحاليل</span></a>
-      </div>
-      <div class="svc rv">
-        <div class="top"><span class="idx">06</span><h3>اختبار حساسية</h3></div>
+        <div class="body">
+          <div class="top"><span class="idx">٠٥</span><h3>تركيب المحاليل</h3></div>
+          <ul><li><span>تركيب المحلول العادي (بروشتة)</span></li><li><span>تركيب الحديد (بروشتة)</span></li></ul>
+          <div class="foot">
+            <a class="link-arrow" href="services.html">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%AA%D8%B1%D9%83%D9%8A%D8%A8%20%D8%A7%D9%84%D9%85%D8%AD%D8%A7%D9%84%D9%8A%D9%84" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز</a>
+          </div>
+        </div>
+      </article>
+      <article class="svc rv">
         <figure class="svc-fig"><img src="img/svc-09-allergy.png" alt="رسم توضيحي لاختبار الحساسية" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <ul>
-          <li><span class="tx">اختبار الحساسية للمضادات الحيوية</span></li>
-        </ul>
-        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: اختبار حساسية</span></a>
-      </div>
-      <div class="svc rv">
-        <div class="top"><span class="idx">07</span><h3>فحوصات وجلسات تنفس</h3></div>
+        <div class="body">
+          <div class="top"><span class="idx">٠٦</span><h3>اختبار حساسية</h3></div>
+          <ul><li><span>اختبار الحساسية للمضادات الحيوية (بروشتة)</span></li></ul>
+          <div class="foot">
+            <a class="link-arrow" href="services.html">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D8%AD%D8%B3%D8%A7%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز</a>
+          </div>
+        </div>
+      </article>
+      <article class="svc rv">
         <figure class="svc-fig"><img src="img/svc-04-checks.png" alt="رسم توضيحي للفحوصات وجلسات التنفس" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <ul>
-          <li><span class="tx">رسم قلب</span></li>
-          <li><span class="tx">قياس العلامات الحيوية، السكر، والضغط</span></li>
-          <li><span class="tx">جلسات تنفس</span></li>
-        </ul>
-        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D9%81%D8%AD%D9%88%D8%B5%D8%A7%D8%AA%20%D9%88%D8%AC%D9%84%D8%B3%D8%A7%D8%AA%20%D8%AA%D9%86%D9%81%D8%B3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: فحوصات وجلسات تنفس</span></a>
-      </div>
-      <div class="svc svc--wide rv">
-        <div class="top"><span class="idx">08</span><h3>رعاية في البيت</h3></div>
+        <div class="body">
+          <div class="top"><span class="idx">٠٧</span><h3>فحوصات وجلسات تنفس</h3></div>
+          <ul><li><span>رسم قلب</span></li><li><span>قياس العلامات الحيوية، السكر، والضغط</span></li><li><span>جلسات تنفس</span></li></ul>
+          <div class="foot">
+            <a class="link-arrow" href="services.html">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D9%81%D8%AD%D9%88%D8%B5%D8%A7%D8%AA%20%D9%88%D8%AC%D9%84%D8%B3%D8%A7%D8%AA%20%D8%AA%D9%86%D9%81%D8%B3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز</a>
+          </div>
+        </div>
+      </article>
+      <article class="svc rv">
         <figure class="svc-fig"><img src="img/svc-05-home.png" alt="رسم توضيحي للرعاية في البيت" width="1200" height="800" loading="lazy" decoding="async"></figure>
-        <ul>
-          <li><span class="tx">زيارات منزلية ٢٤ ساعة</span></li>
-          <li><span class="tx">زيارة طبيب</span></li>
-        </ul>
-        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: رعاية في البيت</span></a>
-      </div>
+        <div class="body">
+          <div class="top"><span class="idx">٠٨</span><h3>رعاية في البيت</h3></div>
+          <ul><li><span>زيارات منزلية ٢٤ ساعة</span></li><li><span>زيارة طبيب</span></li></ul>
+          <div class="foot">
+            <a class="link-arrow" href="services.html">التفاصيل <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn--ghost btn--sm" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز</a>
+          </div>
+        </div>
+      </article>
     </div>
-    <p class="small rv" style="margin-top:28px">في خدمات تانية بنضيفها باستمرار. لو محتاج حاجة مش في القائمة، اسألنا عليها على واتساب.</p>
+    <p class="note rv" style="margin-top:28px">في خدمات تانية بنضيفها باستمرار. لو محتاج حاجة مش في القائمة، اسألنا عليها على واتساب.</p>
   </div>
 </section>
-
-<section class="band">
-  <div class="wrap in">
-    <div class="rv">
-      <h2>احجز الخدمة اللي محتاجها</h2>
-      <p>ابعتلنا اسم الخدمة والوقت اللي يناسبك على واتساب.</p>
-    </div>
-    <div class="band-side rv">
+<section class="sec sec--tight">
+  <div class="wrap">
+    <div class="band rv">
+      <div class="band-in">
+        <h2>احجز الخدمة اللي محتاجها</h2>
+        <p>ابعتلنا اسم الخدمة والوقت اللي يناسبك على واتساب.</p>
+      </div>
       <div class="acts">
-        <a class="btn btn--onDark" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
+        <a class="btn btn--light" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> احجز على واتساب</a>
+        <a class="btn btn--outline" href="tel:+201020110003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18C10.1 17.6 6.4 13.9 6 7.6A2.6 2.6 0 0 1 6.6 3Z"/></svg> اتصل بينا</a>
       </div>
-      <p class="band-note">خصومات للنقابات: التطبيقيين، المعلمين، المهندسين، وكارت حياة.</p>
+      <div class="band-note">خصومات للنقابات: التطبيقيين، المعلمين، المهندسين، وكارت حياة.</div>
     </div>
   </div>
 </section>
-
 
 <footer class="ftr">
   <div class="wrap">
     <div class="grid">
       <div>
         <a class="brand" href="index.html">
-          <img src="logo-mark-sm.png" alt="مركز تسنيم الطبي">
+          <img src="logo-mark-sm.png" alt="مركز تسنيم الطبي" width="44" height="44">
           <span class="tx"><b>مركز تسنيم الطبي</b><i>في جميع التخصصات الطبية</i></span>
         </a>
-        <p class="about">رعاية قريبة، منك ومن بيتك.</p>
+        <p class="about">عيادات في كل التخصصات، معمل تحاليل، وخدمات تمريضية في المركز أو في البيت.</p>
       </div>
       <div>
         <h4>روابط سريعة</h4>
         <nav>
           <a href="index.html">الرئيسية</a>
+          <a href="about.html">عن المركز</a>
           <a href="specialties.html">التخصصات</a>
           <a href="services.html">الخدمات</a>
-          <a href="about.html">عن المركز</a>
+          <a href="homecare.html">الرعاية المنزلية</a>
           <a href="contact.html">تواصل</a>
         </nav>
+      </div>
+      <div>
+        <h4>التخصصات</h4>
+        <div class="spec-links"><a href="specialties.html">باطنة</a><a href="specialties.html">نساء وتوليد</a><a href="specialties.html">أسنان</a><a href="specialties.html">جراحة عامة</a><a href="specialties.html">أطفال</a><a href="specialties.html">تغذية</a><a href="specialties.html">عظام</a><a href="specialties.html">أنف وأذن وحنجرة</a><a href="specialties.html">مخ وأعصاب</a><a href="specialties.html">أوعية دموية</a><a href="specialties.html">علاج طبيعي</a><a href="specialties.html">رمد</a><a href="specialties.html">نفسية وعصبية</a><a href="specialties.html">أشعة</a><a href="specialties.html">جلدية</a><a href="specialties.html">+ معمل تحاليل</a></div>
       </div>
       <div>
         <h4>تواصل</h4>
         <div class="cl">
           <div class="phones">
-            <div class="pn"><b dir="ltr">+20 102 011 0003</b><a class="mini" href="tel:+201020110003">اتصال</a><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
+            <div class="pn"><b>+20 102 011 0003</b><a class="mini" href="tel:+201020110003">اتصال</a><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
+            <div class="pn"><b>+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div>
           </div>
-          <a href="contact.html">كل الأرقام وطرق التواصل</a>
-          <span class="addr">الإسكندرية — الحضرة الجديدة — مستشفى النزهة، خلف مسجد قدوس</span>
+          <span>الإسكندرية — الحضرة الجديدة — مستشفى النزهة، خلف مسجد قدوس</span>
+          <a href="https://www.facebook.com/tasneem.clinics" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+          <a href="contact.html">جدول العيادات وطرق التواصل</a>
         </div>
       </div>
     </div>
     <div class="base">
       <span>© ٢٠٢٦ مركز تسنيم الطبي — كل الحقوق محفوظة</span>
-      <span class="ph">نسخة تصميم أولية — غير منشورة</span>
+      <span class="ph">نسخة تصميم أولية — الصور وبعض المواعيد في انتظار بيانات المركز</span>
     </div>
   </div>
 </footer>
@@ -217,8 +240,7 @@
     <a class="btn btn--primary dlg-cta" id="dlgWa" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز على واتساب</span></a>
   </div>
 </dialog>
-
-<script>window.TSN_SCHED={"باطنة": [["السبت", "د. ياسر محمود", "٢:٣٠ – ٤:٠٠ م"], ["الاثنين", "د. خليل السيد", ""], ["الثلاثاء", "د. ياسر محمود", "من ٢:٣٠ م"], ["الأربعاء", "د. خليل السيد", "٦:٠٠ – ٨:٠٠ م"], ["الخميس", "د. ياسر محمود", "٣:٠٠ – ٥:٠٠ م"]], "تغذية": [["السبت", "د. آلاء رافت", "٤:٠٠ – ٦:٠٠ م"], ["الأربعاء", "د. آلاء رافت", "١:٠٠ – ٣:٠٠ م"]], "أسنان": [["السبت", "د. ماريهام عزمي", "٦:٠٠ – ١٠:٠٠ م"], ["الاثنين", "د. باهر قنديل", ""], ["الثلاثاء", "د. ماريهام عزمي", "٢:٠٠ – ٦:٠٠ م"], ["الأربعاء", "د. ماريهام عزمي", "٢:٠٠ – ٦:٠٠ م"], ["الخميس", "د. ماريهام عزمي", "٦:٠٠ – ١٠:٠٠ م"]], "نساء وتوليد": [["السبت", "د. فاطمه جمال", "٥:٠٠ – ٧:٠٠ م"], ["الأربعاء", "د. هند محمود", "٣:٠٠ – ٥:٠٠ م"]], "علاج طبيعي": [["السبت", "د. زياد محمد", "٣:٠٠ – ٥:٠٠ م"], ["الاثنين", "د. زياد رضا", ""], ["الثلاثاء", "د. محمد عادل", "٢:٠٠ – ٤:٠٠ م"], ["الأربعاء", "د. محمد عادل", "٢:٠٠ – ٤:٠٠ م"], ["الخميس", "د. محمد", "٣:٠٠ – ٥:٠٠ م"]], "أنف وأذن وحنجرة": [["الاثنين", "د. إيمان زايد", ""], ["الأربعاء", "د. إيمان زايد", "٣:٠٠ – ٥:٠٠ م"]], "أطفال": [["الاثنين", "د. محمد رأفت", ""], ["الأربعاء", "د. محمد رأفت", "٤:٠٠ – ٦:٠٠ م"]], "جراحة عامة": [["الثلاثاء", "د. سيد نجار", "٨:٠٠ – ١٠:٠٠ م"]], "أوعية دموية": [["الثلاثاء", "د. عصام فوده", "٦:٠٠ – ٨:٠٠ م"]], "نفسية وعصبية": [["الثلاثاء", "د. نجلاء سليمان", "٢:٠٠ – ٥:٠٠ م"], ["الخميس", "د. شيماء جمال", "٧:٠٠ – ٩:٠٠ م"]], "جلدية": [["الثلاثاء", "د. حسن جمعه", "١٠:٠٠ – ١٢:٠٠ م"], ["الخميس", "د. حسن جمعه", "١٠:٠٠ – ١٢:٠٠ م"]], "عظام": [["الأربعاء", "د. عبد الغفار درغام", "٧:٠٠ – ٩:٠٠ م"]], "مخ وأعصاب": [["الأربعاء", "د. محمود عوض", "٥:٠٠ – ٧:٠٠ م"]], "رمد": [["الأربعاء", "د. آلاء نافع", "٤:٠٠ – ٦:٠٠ م"], ["الخميس", "د. عمرو امين", ""]]};</script>
 <script src="site.js"></script>
 </body>
 </html>
+<script>window.TSN_SCHED={"باطنة": [["السبت", "د. ياسر محمود", "٢:٣٠ – ٤:٠٠ م"], ["الاثنين", "د. خليل السيد", ""], ["الثلاثاء", "د. ياسر محمود", "من ٢:٣٠ م"], ["الأربعاء", "د. خليل السيد", "٦:٠٠ – ٨:٠٠ م"], ["الخميس", "د. ياسر محمود", "٣:٠٠ – ٥:٠٠ م"]], "تغذية": [["السبت", "د. آلاء رافت", "٤:٠٠ – ٦:٠٠ م"], ["الأربعاء", "د. آلاء رافت", "١:٠٠ – ٣:٠٠ م"]], "أسنان": [["السبت", "د. ماريهام عزمي", "٦:٠٠ – ١٠:٠٠ م"], ["الاثنين", "د. باهر قنديل", ""], ["الثلاثاء", "د. ماريهام عزمي", "٢:٠٠ – ٦:٠٠ م"], ["الأربعاء", "د. ماريهام عزمي", "٢:٠٠ – ٦:٠٠ م"], ["الخميس", "د. ماريهام عزمي", "٦:٠٠ – ١٠:٠٠ م"]], "نساء وتوليد": [["السبت", "د. فاطمه جمال", "٥:٠٠ – ٧:٠٠ م"], ["الأربعاء", "د. هند محمود", "٣:٠٠ – ٥:٠٠ م"]], "علاج طبيعي": [["السبت", "د. زياد محمد", "٣:٠٠ – ٥:٠٠ م"], ["الاثنين", "د. زياد رضا", ""], ["الثلاثاء", "د. محمد عادل", "٢:٠٠ – ٤:٠٠ م"], ["الأربعاء", "د. محمد عادل", "٢:٠٠ – ٤:٠٠ م"], ["الخميس", "د. محمد", "٣:٠٠ – ٥:٠٠ م"]], "أنف وأذن وحنجرة": [["الاثنين", "د. إيمان زايد", ""], ["الأربعاء", "د. إيمان زايد", "٣:٠٠ – ٥:٠٠ م"]], "أطفال": [["الاثنين", "د. محمد رأفت", ""], ["الأربعاء", "د. محمد رأفت", "٤:٠٠ – ٦:٠٠ م"]], "جراحة عامة": [["الثلاثاء", "د. سيد نجار", "٨:٠٠ – ١٠:٠٠ م"]], "أوعية دموية": [["الثلاثاء", "د. عصام فوده", "٦:٠٠ – ٨:٠٠ م"]], "نفسية وعصبية": [["الثلاثاء", "د. نجلاء سليمان", "٢:٠٠ – ٥:٠٠ م"], ["الخميس", "د. شيماء جمال", "٧:٠٠ – ٩:٠٠ م"]], "جلدية": [["الثلاثاء", "د. حسن جمعه", "١٠:٠٠ – ١٢:٠٠ م"], ["الخميس", "د. حسن جمعه", "١٠:٠٠ – ١٢:٠٠ م"]], "عظام": [["الأربعاء", "د. عبد الغفار درغام", "٧:٠٠ – ٩:٠٠ م"]], "مخ وأعصاب": [["الأربعاء", "د. محمود عوض", "٥:٠٠ – ٧:٠٠ م"]], "رمد": [["الأربعاء", "د. آلاء نافع", "٤:٠٠ – ٦:٠٠ م"], ["الخميس", "د. عمرو امين", ""]]};</script>
