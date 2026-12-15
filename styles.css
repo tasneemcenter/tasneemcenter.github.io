@@ -638,3 +638,18 @@ h3,.h3{font-size:clamp(21px,1.95vw,25px)}
 .svc-fig img{display:block;width:100%;height:auto;border-radius:var(--r)}
 .em-fig{width:104px;height:auto;flex:0 0 auto;border-radius:2px}
 @media (max-width:560px){.em-fig{width:76px}}
+
+/* ---------- schedule rows: readable times on a phone ---------- */
+.tm{font-size:17.5px;font-weight:600}
+.tm.ph{font-size:13.5px;font-weight:400}
+.dr b{font-size:17.5px}
+.dr span{font-size:14px}
+.day-tab{font-size:15px}
+.sched-note{font-size:13px}
+@media (max-width:560px){
+  .tm{font-size:19px}
+  .tm.ph{font-size:14px}
+  .dr b{font-size:18px}
+  .dr span{font-size:14px}
+  .day-tab{font-size:14.5px}
+}
