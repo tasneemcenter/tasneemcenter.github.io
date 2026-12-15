@@ -79,8 +79,12 @@
         <span><i></i> متابعة بعد الزيارة</span>
       </div>
     </div>
-    <div class="stage rv" style="--d:.1s">
-      <img src="logo.png" alt="شعار مركز تسنيم الطبي">
+    <div class="stage rv" style="--d:.1s" id="stage">
+      <video class="hero-video" id="heroVideo" muted loop playsinline preload="metadata"
+             poster="hero-poster.jpg" aria-label="فيديو تعريفي عن مركز تسنيم الطبي">
+        <source src="hero.mp4" type="video/mp4">
+      </video>
+      <img class="hero-logo" src="logo.png" alt="شعار مركز تسنيم الطبي">
       <div class="ecg" aria-hidden="true">
         <svg viewBox="0 0 420 34" preserveAspectRatio="none"><path d="M0 20h96l10-9 9 18 10-24 11 15h44l8-6 9 12 8-8h205"/></svg>
       </div>
@@ -120,12 +124,12 @@
       <p class="lead">عيادات متخصصة تحت سقف واحد، عشان متحتاجش تتنقل بين أكتر من مكان.</p>
     </div>
     <div class="spec-grid">
-      <div class="spec rv" style="--d:0.00s"><span class="n">01</span><span class="t">باطنة</span></div>
-      <div class="spec rv" style="--d:0.04s"><span class="n">02</span><span class="t">نساء وتوليد</span></div>
-      <div class="spec rv" style="--d:0.08s"><span class="n">03</span><span class="t">أسنان</span></div>
-      <div class="spec rv" style="--d:0.12s"><span class="n">04</span><span class="t">جراحة عامة</span></div>
-      <div class="spec rv" style="--d:0.16s"><span class="n">05</span><span class="t">أطفال</span></div>
-      <div class="spec rv" style="--d:0.20s"><span class="n">06</span><span class="t">تغذية</span></div>
+      <button type="button" class="spec rv" style="--d:0.00s" data-spec="باطنة" data-wa="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D8%B4%D9%81%20%D9%81%D9%8A%20%D8%AA%D8%AE%D8%B5%D8%B5%20%D8%A8%D8%A7%D8%B7%D9%86%D8%A9"><span class="n">01</span><span class="t">باطنة</span><span class="act">التفاصيل<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button type="button" class="spec rv" style="--d:0.04s" data-spec="نساء وتوليد" data-wa="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D8%B4%D9%81%20%D9%81%D9%8A%20%D8%AA%D8%AE%D8%B5%D8%B5%20%D9%86%D8%B3%D8%A7%D8%A1%20%D9%88%D8%AA%D9%88%D9%84%D9%8A%D8%AF"><span class="n">02</span><span class="t">نساء وتوليد</span><span class="act">التفاصيل<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button type="button" class="spec rv" style="--d:0.08s" data-spec="أسنان" data-wa="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D8%B4%D9%81%20%D9%81%D9%8A%20%D8%AA%D8%AE%D8%B5%D8%B5%20%D8%A3%D8%B3%D9%86%D8%A7%D9%86"><span class="n">03</span><span class="t">أسنان</span><span class="act">التفاصيل<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button type="button" class="spec rv" style="--d:0.12s" data-spec="جراحة عامة" data-wa="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D8%B4%D9%81%20%D9%81%D9%8A%20%D8%AA%D8%AE%D8%B5%D8%B5%20%D8%AC%D8%B1%D8%A7%D8%AD%D8%A9%20%D8%B9%D8%A7%D9%85%D8%A9"><span class="n">04</span><span class="t">جراحة عامة</span><span class="act">التفاصيل<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button type="button" class="spec rv" style="--d:0.16s" data-spec="أطفال" data-wa="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D8%B4%D9%81%20%D9%81%D9%8A%20%D8%AA%D8%AE%D8%B5%D8%B5%20%D8%A3%D8%B7%D9%81%D8%A7%D9%84"><span class="n">05</span><span class="t">أطفال</span><span class="act">التفاصيل<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
+      <button type="button" class="spec rv" style="--d:0.20s" data-spec="تغذية" data-wa="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D9%83%D8%B4%D9%81%20%D9%81%D9%8A%20%D8%AA%D8%AE%D8%B5%D8%B5%20%D8%AA%D8%BA%D8%B0%D9%8A%D8%A9"><span class="n">06</span><span class="t">تغذية</span><span class="act">التفاصيل<span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></button>
     </div>
     <div class="rv" style="margin-top:32px">
       <a class="link-arrow" href="specialties.html">شوف كل التخصصات <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -145,6 +149,7 @@
         <ul>
           <li><span class="tx">كشف طوارئ في المركز</span></li>
         </ul>
+        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D9%83%D8%B4%D9%81%20%D8%B7%D9%88%D8%A7%D8%B1%D8%A6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: كشف طوارئ</span></a>
       </div>
       <div class="svc rv">
         <div class="top"><span class="idx">02</span><h3>غيارات وجروح</h3></div>
@@ -152,6 +157,7 @@
           <li><span class="tx">غيارات: صغير، وسط، كبير</span></li>
           <li><span class="tx">إجراءات جراحية بسيطة: الخياطات، فتح الخراج، إزالة ظفر</span></li>
         </ul>
+        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%BA%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%88%D8%AC%D8%B1%D9%88%D8%AD" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: غيارات وجروح</span></a>
       </div>
       <div class="svc rv">
         <div class="top"><span class="idx">03</span><h3>حقن ومحاليل</h3></div>
@@ -160,6 +166,7 @@
           <li><span class="tx">تركيب الحديد<span class="tagx">بروشتة</span></span></li>
           <li><span class="tx">الحقن العضل والوريد<span class="tagx">بروشتة</span></span></li>
         </ul>
+        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%AD%D9%82%D9%86%20%D9%88%D9%85%D8%AD%D8%A7%D9%84%D9%8A%D9%84" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: حقن ومحاليل</span></a>
       </div>
       <div class="svc rv">
         <div class="top"><span class="idx">04</span><h3>رعاية في البيت</h3></div>
@@ -167,6 +174,7 @@
           <li><span class="tx">زيارات منزلية</span></li>
           <li><span class="tx">زيارة طبيب</span></li>
         </ul>
+        <a class="svc-act" href="https://wa.me/201020110003?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%3A%20%D8%B1%D8%B9%D8%A7%D9%8A%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز: رعاية في البيت</span></a>
       </div>
     </div>
     <div class="rv" style="margin-top:32px">
@@ -188,6 +196,42 @@
     </div>
   </div>
 </section>
+
+<section class="sec" id="syndicates">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">خصومات النقابات</span>
+      <h2>خصم لأعضاء النقابات</h2>
+      <p class="lead">لو معاك كارنيه نقابة، ليك خصم على الكشف في مركز تسنيم. قول لنا نقابتك على واتساب وإحنا نأكدلك الخصم.</p>
+    </div>
+    <div class="synd-grid">
+      <article class="synd is-ph rv" style="--d:0.00s">
+        <span class="soon">قريبًا</span>
+        <h3><span class="ph">اسم النقابة</span></h3>
+        <div class="synd-v"><b class="dash">—</b><i>%</i></div>
+        <p><span class="ph">نسبة الخصم</span></p>
+      </article>
+      <article class="synd is-ph rv" style="--d:0.06s">
+        <span class="soon">قريبًا</span>
+        <h3><span class="ph">اسم النقابة</span></h3>
+        <div class="synd-v"><b class="dash">—</b><i>%</i></div>
+        <p><span class="ph">نسبة الخصم</span></p>
+      </article>
+      <article class="synd is-ph rv" style="--d:0.12s">
+        <span class="soon">قريبًا</span>
+        <h3><span class="ph">اسم النقابة</span></h3>
+        <div class="synd-v"><b class="dash">—</b><i>%</i></div>
+        <p><span class="ph">نسبة الخصم</span></p>
+      </article>
+    </div>
+    <p class="synd-note rv">النقابات ونسب الخصم هتتكتب هنا بالنسب الرسمية أول ما القائمة توصلنا — من غير أرقام مبدئية.</p>
+    <div class="acts rv" style="margin-top:30px">
+      <a class="btn btn--primary" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg> اعرف خصم نقابتك</a>
+      <a class="btn btn--ghost" href="tel:+201020110003"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3h2.2l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v2.2A2.6 2.6 0 0 1 16.4 18C10.1 17.6 6.4 13.9 6 7.6A2.6 2.6 0 0 1 6.6 3Z"/></svg> اتصل بينا</a>
+    </div>
+  </div>
+</section>
+
 
 <section class="band">
   <div class="wrap in">
@@ -231,6 +275,7 @@
             <div class="pn"><b dir="ltr">+20 102 011 0003</b><a class="mini" href="tel:+201020110003">اتصال</a><a class="mini" href="https://wa.me/201020110003" target="_blank" rel="noopener">واتساب</a></div>
             <div class="pn"><b dir="ltr">+20 120 709 3987</b><a class="mini" href="tel:+201207093987">اتصال</a><a class="mini" href="https://wa.me/201207093987" target="_blank" rel="noopener">واتساب</a></div>
           </div>
+          <a href="index.html#syndicates">خصومات النقابات</a>
           <a href="contact.html#rate">تقييمك للخدمة</a>
           <span class="msg-ph" style="align-self:flex-start"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6c-5.2 0-9.4 3.9-9.4 8.7 0 2.6 1.2 4.9 3.1 6.5L4.6 21.4l3.9-1.2c1.1.3 2.3.5 3.5.5 5.2 0 9.4-3.9 9.4-8.7S17.2 2.6 12 2.6Zm4.9 12.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-1.6-.5-3.9-2.3-4.9-4.3-.4-.8-.6-1.6-.4-2.2.1-.4.6-1 1-1.1.3-.1.7 0 .9.3l.7 1.4c.1.3 0 .5-.1.7l-.4.5c-.1.2-.1.4 0 .6.4.8 1.5 1.9 2.4 2.3.2.1.4 0 .6-.1l.5-.5c.2-.2.4-.2.7-.1l1.4.7c.3.2.4.6.3.9Z"/></svg><span>ماسنجر — الرابط قريبًا</span></span>
           <span class="ph">العنوان بالتفصيل + رابط الخريطة</span>
@@ -244,6 +289,23 @@
     </div>
   </div>
 </footer>
+
+<dialog class="dlg" id="specDlg" aria-labelledby="dlgT">
+  <div class="dlg-in">
+    <div class="dlg-top">
+      <span class="eyebrow" id="dlgKicker">التخصص</span>
+      <button type="button" class="dlg-x" data-close aria-label="إغلاق">×</button>
+    </div>
+    <h3 class="dlg-t" id="dlgT"></h3>
+    <p class="dlg-lead" id="dlgLead"></p>
+    <div class="dlg-more" id="dlgMore">
+      <div class="dlg-sub">خدمات متاحة مع الزيارة</div>
+      <div class="dlg-chips" id="dlgChips"></div>
+    </div>
+    <p class="ph dlg-ph">أسماء الأطباء والمواعيد والأسعار تُضاف بعد وصول بيانات المركز.</p>
+    <a class="btn btn--primary dlg-cta" id="dlgWa" href="https://wa.me/201020110003" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.3 12.9l.6 2.2-2.3-.6A8 8 0 1 1 12 4Z"/></svg><span>احجز على واتساب</span></a>
+  </div>
+</dialog>
 
 <script src="site.js"></script>
 </body>

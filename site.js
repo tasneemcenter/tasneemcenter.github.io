@@ -147,4 +147,70 @@
     });
     link();
   }
+
+
+  /* ---------- specialty detail panel ---------- */
+  var dlg = document.getElementById('specDlg');
+  if (dlg) {
+    var dT = document.getElementById('dlgT'),
+        dLead = document.getElementById('dlgLead'),
+        dChips = document.getElementById('dlgChips'),
+        dMore = document.getElementById('dlgMore'),
+        dWa = document.getElementById('dlgWa'),
+        dKick = document.getElementById('dlgKicker'),
+        opener = null;
+    var CHIPS = ['غيارات وجروح', 'حقن ومحاليل', 'رسم قلب وقياسات', 'تركيب المحاليل والقساطر', 'زيارات منزلية'];
+
+    function openSpec(btn) {
+      var name = btn.getAttribute('data-spec') || '';
+      var lab = btn.getAttribute('data-lab') === '1';
+      opener = btn;
+      dT.textContent = name;
+      dKick.textContent = lab ? 'المعمل' : 'التخصص';
+      dLead.textContent = lab
+        ? 'معمل تحاليل داخل المركز، عشان تعمل التحليل وتاخد رأي التخصص في نفس المكان.'
+        : 'كشف في تخصص ' + name + '، ومعمل التحاليل في نفس المكان. ولو مش قادر تتحرك، الزيارة المنزلية متاحة.';
+      dMore.style.display = lab ? 'none' : '';
+      if (!lab) {
+        dChips.innerHTML = '';
+        CHIPS.forEach(function (c) { var el = document.createElement('span'); el.textContent = c; dChips.appendChild(el); });
+      }
+      dWa.setAttribute('href', btn.getAttribute('data-wa') || '#');
+      document.body.classList.add('dlg-open');
+      document.documentElement.classList.add('dlg-open');
+      if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
+    }
+    document.querySelectorAll('.spec[data-spec]').forEach(function (b) {
+      b.addEventListener('click', function () { openSpec(b); });
+    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelectorAll('[data-close]').forEach(function (x) { x.addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('close', function () {
+      document.body.classList.remove('dlg-open');
+      document.documentElement.classList.remove('dlg-open');
+      if (opener) opener.focus();
+    });
+  }
+
+  /* ---------- hero video slot: shows only when the file is really there ---------- */
+  var stage = document.getElementById('stage'),
+      vid = document.getElementById('heroVideo');
+  if (stage && vid) {
+    var picked = false;
+    var useVideo = function () {
+      if (picked) return;
+      picked = true;
+      stage.classList.add('has-video');
+      if (reduce) { try { vid.pause(); vid.currentTime = 0; } catch (e) {} }
+      else { var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    };
+    var dropVideo = function () { picked = false; stage.classList.remove('has-video'); };
+    vid.addEventListener('loadedmetadata', useVideo);
+    vid.addEventListener('canplay', useVideo);
+    vid.addEventListener('error', dropVideo);
+    var src = vid.querySelector('source');
+    if (src) { src.addEventListener('error', dropVideo); }
+    setTimeout(function () { if (!picked) stage.classList.remove('has-video'); }, 4000);
+  }
+
 })();
