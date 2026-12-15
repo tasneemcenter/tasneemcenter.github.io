@@ -524,17 +524,10 @@ html.dlg-open .hdr{backdrop-filter:none}
   .dlg[open]{animation:none}
 }
 
-/* ---- خصومات النقابات ---- */
-.synd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,2.2vw,26px)}
-.synd{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:118px;gap:10px;padding:clamp(22px,2.4vw,30px);border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
-.synd h3{font-size:19px;line-height:1.45;margin:0}
-.synd-v{display:flex;align-items:baseline;gap:5px;color:var(--gold)}
-.synd-v b{font-family:var(--display);font-weight:600;font-size:clamp(32px,3.2vw,44px);line-height:1;direction:ltr;unicode-bidi:isolate}
-.synd-v i{font-style:normal;font-size:14px;color:var(--ink-3)}
-.synd p{font-size:14px;color:var(--ink-2);font-weight:400;line-height:1.7;margin:0}
-.synd.is-ph{border-style:dashed;background:transparent}
-.synd.is-ph .synd-v b.dash{color:var(--ink-3);font-size:clamp(26px,2.6vw,34px)}
-.synd .soon{position:absolute;top:16px;inset-inline-end:16px;font-size:10px;letter-spacing:.16em;color:var(--gold);border:1px solid var(--gold-line);border-radius:100px;padding:3px 9px;background:var(--paper)}
+/* ---------- band side ---------- */
+.band-side{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.band .band-note{font-size:13px;line-height:1.85;color:rgba(240,237,227,.66);max-width:38ch;margin:0}
 .btn.is-ph{opacity:.6;cursor:default;pointer-events:none}
-.synd-note{margin-top:18px;font-size:13.5px;line-height:1.85;color:var(--ink-3);max-width:62ch}
-@media(max-width:760px){.synd-grid{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- emergency ---------- */
+.em-sub{margin-top:8px;font-size:14.5px;line-height:1.8;color:var(--ink-2);font-weight:400}
