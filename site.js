@@ -33,23 +33,6 @@
     if (e.target.tagName === 'A') shut();
   });
 
-  /* reveal on scroll */
-  var rvs = [].slice.call(document.querySelectorAll('.rv'));
-  if (reduce || !('IntersectionObserver' in window)) {
-    rvs.forEach(function (el) { el.classList.add('in'); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        var el = en.target;
-        var d = getComputedStyle(el).getPropertyValue('--d').trim();
-        el.style.transitionDelay = d || '0s';
-        el.classList.add('in');
-        io.unobserve(el);
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    rvs.forEach(function (el) { io.observe(el); });
-  }
 
   /* counters */
   var nf = new Intl.NumberFormat('ar-EG');

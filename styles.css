@@ -644,8 +644,15 @@ h4{font-size:21.8px;line-height:1.4}
 .draftbar{display:none}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease), transform .7s var(--ease)}
-.rv.in{opacity:1;transform:none}
+/* reveal on scroll, CSS only: no opacity gate, so content shows without JS.
+   Browsers without view timelines simply show everything. */
+.rv{opacity:1;transform:none}
+@keyframes rvIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion: no-preference){
+    .rv{animation:rvIn .7s linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  }
+}
 
 /* ---------------------------------------------------------------- responsive */
 @media (max-width:1080px){
@@ -708,3 +715,28 @@ button.link-arrow:focus-visible{outline:2px solid var(--purple);outline-offset:4
 .svc-dl .it p{margin:0 0 4px;font-size:17.8px;line-height:1.75;color:var(--ink)}
 .svc-dl .it p.why{color:var(--muted)}
 .em .em-note{color:rgba(255,255,255,.88)}
+
+/* ---------- mobile action bar (phones only) ---------- */
+.mbar{display:none}
+@media (max-width:899px){
+  body{padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .mbar{
+    position:fixed;inset-inline:0;inset-block-end:0;z-index:55;
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:saturate(180%) blur(14px);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-top:1px solid var(--line);
+    box-shadow:0 -6px 24px rgba(16,40,60,.08);
+  }
+  .mbar a{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:54px;border-radius:14px;font-weight:600;font-size:19px;
+    text-decoration:none;border:1px solid transparent;
+  }
+  .mbar a svg{width:22px;height:22px;flex:none}
+  .mbar .mbar-wa{background:var(--green);color:#fff}
+  .mbar .mbar-tel{background:#fff;color:var(--green-d);border-color:var(--line)}
+  body.dlg-open .mbar{display:none}
+}
