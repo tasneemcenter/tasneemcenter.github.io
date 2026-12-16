@@ -691,3 +691,15 @@ h4{font-size:19px;line-height:1.4}
   .trace .word{animation:none;clip-path:none;opacity:1}
   .lockup .mark{animation:none}
 }
+
+/* ---------- خدمة: زر التفاصيل + نافذة التفاصيل ---------- */
+button.link-arrow{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--green);cursor:pointer}
+button.link-arrow:focus-visible{outline:2px solid var(--purple);outline-offset:4px;border-radius:4px}
+.em-note{margin-top:10px;font-size:16px;color:var(--muted);line-height:1.75;max-width:54ch}
+.svc-dl{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+.svc-dl .it{border-top:1px solid var(--line-2);padding-top:14px}
+.svc-dl .it:first-child{border-top:0;padding-top:0}
+.svc-dl .it b{display:block;font-size:17px;font-weight:600;margin-bottom:6px}
+.svc-dl .it p{margin:0 0 4px;font-size:15.5px;line-height:1.75;color:var(--ink)}
+.svc-dl .it p.why{color:var(--muted)}
+.em .em-note{color:rgba(255,255,255,.88)}

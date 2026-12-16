@@ -275,3 +275,50 @@
     });
   }
 })();
+
+/* ---------- نافذة تفاصيل الخدمة ---------- */
+(function () {
+  var dlg = document.getElementById('svcDlg');
+  if (!dlg) return;
+  var T = document.getElementById('svcT'),
+      K = document.getElementById('svcKicker'),
+      I = document.getElementById('svcItems'),
+      B = document.getElementById('svcBook'),
+      WA = document.getElementById('svcWa'),
+      opener = null;
+
+  function open(btn) {
+    var key = btn.getAttribute('data-svc');
+    var d = (window.TSN_SVC || {})[key];
+    if (!d) return;
+    opener = btn;
+    K.textContent = 'الخدمة';
+    T.textContent = d.t;
+    I.innerHTML = '';
+    d.items.forEach(function (it) {
+      var w = document.createElement('div'); w.className = 'it';
+      var b = document.createElement('b'); b.textContent = it.n;
+      var p1 = document.createElement('p'); p1.textContent = it.what;
+      var p2 = document.createElement('p'); p2.className = 'why'; p2.textContent = it.why;
+      w.appendChild(b); w.appendChild(p1); w.appendChild(p2); I.appendChild(w);
+    });
+    B.textContent = d.book;
+    WA.setAttribute('href', 'https://wa.me/201020110003?text=' + encodeURIComponent('عايز أعرف أكتر عن: ' + d.t));
+    document.body.classList.add('dlg-open');
+    document.documentElement.classList.add('dlg-open');
+    if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
+    var pn = dlg.querySelector('.dlg-in');
+    if (pn) pn.focus();
+  }
+
+  document.querySelectorAll('[data-svc]').forEach(function (b) {
+    b.addEventListener('click', function () { open(b); });
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.querySelectorAll('[data-close]').forEach(function (x) { x.addEventListener('click', function () { dlg.close(); }); });
+  dlg.addEventListener('close', function () {
+    document.body.classList.remove('dlg-open');
+    document.documentElement.classList.remove('dlg-open');
+    if (opener) opener.focus();
+  });
+})();
