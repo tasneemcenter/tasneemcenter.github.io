@@ -374,6 +374,8 @@ h4{font-size:21.8px;line-height:1.4}
   color:var(--green-dd);font-weight:600;font-size:21.8px;
 }
 .doc .av svg{width:24px;height:24px}
+.doc .av--photo{overflow:hidden;background:none;padding:0}
+.doc .av--photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;border-radius:50%}
 .doc b{font-size:20.7px;font-weight:600;line-height:1.4}
 .doc .sp{font-size:17.2px;color:var(--muted)}
 .doc .when{
