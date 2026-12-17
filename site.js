@@ -346,7 +346,7 @@
     if (photo) {
       var im = document.createElement('img');
       im.src = photo.getAttribute('src');
-      im.alt = name;
+      im.alt = '';
       AV.appendChild(im);
     } else if (icon) {
       AV.appendChild(icon.cloneNode(true));
