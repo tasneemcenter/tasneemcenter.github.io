@@ -363,11 +363,17 @@ h4{font-size:21.8px;line-height:1.4}
 /* ---------------------------------------------------------------- team */
 .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,22px)}
 .doc{
-  background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;
   display:flex;flex-direction:column;gap:12px;
+  box-shadow:0 0 0 5px #fff, 0 12px 26px -18px rgba(24,35,46,.28);
+  transform:rotate(-.7deg);
   transition:transform .35s var(--ease), box-shadow .35s var(--ease);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
-.doc:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
+.doc:nth-child(even){transform:rotate(.7deg)}
+.doc:hover,.doc:focus-visible{transform:rotate(0deg) translateY(-4px);box-shadow:0 0 0 5px #fff, var(--sh-2)}
+.doc:focus-visible{outline:2px solid var(--green);outline-offset:8px}
+.doc:active{transform:rotate(0deg) scale(.985)}
 .doc .av{
   width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(150deg,var(--green-l),var(--teal-l));
@@ -525,6 +531,19 @@ h4{font-size:21.8px;line-height:1.4}
 .dlg-link{display:inline-block;margin-top:14px;font-size:17.2px;font-weight:600;color:var(--green)}
 .dlg-cta{margin-top:20px;width:100%}
 .dlg-open{overflow:hidden}
+
+/* doctor card → enlarged dialog */
+.docdlg-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin:4px 0 18px}
+.docdlg-av{
+  width:112px;height:112px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;
+  background:linear-gradient(150deg,var(--green-l),var(--teal-l));color:var(--green-dd);
+  box-shadow:0 0 0 5px #fff, 0 12px 26px -16px rgba(24,35,46,.45);
+}
+.docdlg-av img{width:100%;height:100%;object-fit:cover;display:block}
+.docdlg-av svg{width:48px;height:48px}
+.docdlg-sp{font-size:18.4px;color:var(--muted)}
+.docdlg .dlg-t{margin:0;font-size:clamp(25.3px,3.2vw,33.4px)}
+.docdlg .dlg-sched li{font-size:18.4px}
 
 /* ---------------------------------------------------------------- schedule */
 .sched{margin-top:clamp(20px,2.4vw,30px)}

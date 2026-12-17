@@ -305,3 +305,115 @@
     if (opener) opener.focus();
   });
 })();
+
+/* ---------- كارت الطبيب: يتكبّر لما تدوس عليه ---------- */
+(function () {
+  var grid = document.querySelector('.team-grid');
+  var dlg = document.getElementById('docDlg');
+  if (!grid || !dlg) return;
+  var T = document.getElementById('docT'),
+      SP = document.getElementById('docSp'),
+      AV = document.getElementById('docAv'),
+      LIST = document.getElementById('docSched'),
+      WRAP = document.getElementById('docSchedWrap'),
+      WA = document.getElementById('docWa'),
+      pn = dlg.querySelector('.dlg-in'),
+      opener = null,
+      closing = false;
+  var DAYS = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function rowsFor(name) {
+    var all = window.TSN_SCHED || {}, out = [];
+    Object.keys(all).forEach(function (sp) {
+      (all[sp] || []).forEach(function (r) {
+        if (r[1] === name) out.push(r);
+      });
+    });
+    out.sort(function (a, b) { return DAYS.indexOf(a[0]) - DAYS.indexOf(b[0]); });
+    return out;
+  }
+
+  function fill(card) {
+    var b = card.querySelector('b');
+    var name = b ? b.textContent.trim() : '';
+    T.textContent = name;
+    SP.textContent = card.querySelector('.sp') ? card.querySelector('.sp').textContent : '';
+
+    AV.innerHTML = '';
+    var photo = card.querySelector('.av--photo img');
+    var icon = card.querySelector('.av svg');
+    if (photo) {
+      var im = document.createElement('img');
+      im.src = photo.getAttribute('src');
+      im.alt = name;
+      AV.appendChild(im);
+    } else if (icon) {
+      AV.appendChild(icon.cloneNode(true));
+    }
+
+    var rows = rowsFor(name);
+    LIST.innerHTML = '';
+    rows.forEach(function (r) {
+      var li = document.createElement('li');
+      var d = document.createElement('span'); d.className = 'd'; d.textContent = r[0];
+      var t = document.createElement('span'); t.className = 't'; t.textContent = r[2];
+      li.appendChild(d); li.appendChild(t);
+      LIST.appendChild(li);
+    });
+    WRAP.style.display = rows.length ? '' : 'none';
+    WA.href = 'https://wa.me/201020110003?text=' + encodeURIComponent('عايز أحجز مع ' + name);
+  }
+
+  function open(card) {
+    opener = card;
+    closing = false;
+    fill(card);
+    document.body.classList.add('dlg-open');
+    document.documentElement.classList.add('dlg-open');
+    if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
+    if (pn) pn.focus();
+    if (reduce || !pn || !pn.animate) return;
+    var r = card.getBoundingClientRect(), r2 = pn.getBoundingClientRect();
+    if (!r2.width || !r2.height) return;
+    var sx = Math.max(.25, r.width / r2.width),
+        sy = Math.max(.25, r.height / r2.height),
+        dx = (r.left + r.width / 2) - (r2.left + r2.width / 2),
+        dy = (r.top + r.height / 2) - (r2.top + r2.height / 2);
+    pn.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', opacity: .5 },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 360, easing: 'cubic-bezier(.22,.7,.28,1)' });
+  }
+
+  function shut() {
+    if (closing) return;
+    closing = true;
+    if (reduce || !pn || !pn.animate) { dlg.close(); return; }
+    var a = pn.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(.95)', opacity: 0 }],
+      { duration: 160, easing: 'ease-in' });
+    a.onfinish = function () { dlg.close(); };
+    a.oncancel = function () { dlg.close(); };
+  }
+
+  [].slice.call(grid.querySelectorAll('.doc')).forEach(function (card) {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-haspopup', 'dialog');
+    card.addEventListener('click', function () { open(card); });
+    card.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+        e.preventDefault();
+        open(card);
+      }
+    });
+  });
+
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
+  dlg.querySelectorAll('[data-close]').forEach(function (x) { x.addEventListener('click', shut); });
+  dlg.addEventListener('close', function () {
+    document.body.classList.remove('dlg-open');
+    document.documentElement.classList.remove('dlg-open');
+    if (opener) opener.focus();
+  });
+})();
