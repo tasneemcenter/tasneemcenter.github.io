@@ -384,7 +384,7 @@ h4{font-size:21.8px;line-height:1.4}
 .doc .av--photo .av-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--green-l)}
 .doc .av--photo .av-disc img,
 .doc .av--photo .av-cut{
-  position:absolute;left:-20%;top:-12.7%;width:140%;height:140%;
+  position:absolute;left:-22.5%;top:-5.8%;width:145%;height:145%;
   object-fit:cover;object-position:50% 50%;display:block;
 }
 .doc .av--photo .av-cut{
@@ -392,11 +392,11 @@ h4{font-size:21.8px;line-height:1.4}
   /* visible above the circle's midline, clipped to the circle below it:
      the head pokes out of the top and sides, the bust ends on the circle's arc */
   -webkit-mask-image:
-    linear-gradient(to bottom,#000 0 44.8%,rgba(0,0,0,0) 44.8%),
-    radial-gradient(ellipse 35.7% 35.7% at 50% 44.8%,#000 0 99.2%,rgba(0,0,0,0) 100%);
+    linear-gradient(to bottom,#000 0 38.5%,rgba(0,0,0,0) 38.5%),
+    radial-gradient(ellipse 34.5% 34.5% at 50% 38.5%,#000 0 99.2%,rgba(0,0,0,0) 100%);
   mask-image:
-    linear-gradient(to bottom,#000 0 44.8%,rgba(0,0,0,0) 44.8%),
-    radial-gradient(ellipse 35.7% 35.7% at 50% 44.8%,#000 0 99.2%,rgba(0,0,0,0) 100%);
+    linear-gradient(to bottom,#000 0 38.5%,rgba(0,0,0,0) 38.5%),
+    radial-gradient(ellipse 34.5% 34.5% at 50% 38.5%,#000 0 99.2%,rgba(0,0,0,0) 100%);
 }
 .doc b{font-size:20.7px;font-weight:600;line-height:1.4}
 .doc .sp{font-size:17.2px;color:var(--muted)}
@@ -558,7 +558,7 @@ h4{font-size:21.8px;line-height:1.4}
 .docdlg-av .av-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;background:var(--green-l)}
 .docdlg-av .av-disc img,
 .docdlg-av .av-cut{
-  position:absolute;left:-20%;top:-12.7%;width:140%;height:140%;
+  position:absolute;left:-22.5%;top:-5.8%;width:145%;height:145%;
   object-fit:cover;object-position:50% 50%;display:block;
 }
 .docdlg-av .av-cut{
@@ -566,11 +566,11 @@ h4{font-size:21.8px;line-height:1.4}
   /* visible above the circle's midline, clipped to the circle below it:
      the head pokes out of the top and sides, the bust ends on the circle's arc */
   -webkit-mask-image:
-    linear-gradient(to bottom,#000 0 44.8%,rgba(0,0,0,0) 44.8%),
-    radial-gradient(ellipse 35.7% 35.7% at 50% 44.8%,#000 0 99.2%,rgba(0,0,0,0) 100%);
+    linear-gradient(to bottom,#000 0 38.5%,rgba(0,0,0,0) 38.5%),
+    radial-gradient(ellipse 34.5% 34.5% at 50% 38.5%,#000 0 99.2%,rgba(0,0,0,0) 100%);
   mask-image:
-    linear-gradient(to bottom,#000 0 44.8%,rgba(0,0,0,0) 44.8%),
-    radial-gradient(ellipse 35.7% 35.7% at 50% 44.8%,#000 0 99.2%,rgba(0,0,0,0) 100%);
+    linear-gradient(to bottom,#000 0 38.5%,rgba(0,0,0,0) 38.5%),
+    radial-gradient(ellipse 34.5% 34.5% at 50% 38.5%,#000 0 99.2%,rgba(0,0,0,0) 100%);
 }
 .docdlg-av svg{width:48px;height:48px}
 .docdlg-sp{font-size:18.4px;color:var(--muted)}
