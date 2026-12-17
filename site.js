@@ -341,13 +341,21 @@
     SP.textContent = card.querySelector('.sp') ? card.querySelector('.sp').textContent : '';
 
     AV.innerHTML = '';
-    var photo = card.querySelector('.av--photo img');
+    var photo = card.querySelector('.av--photo .av-disc img');
     var icon = card.querySelector('.av svg');
     if (photo) {
+      var disc = document.createElement('span');
+      disc.className = 'av-disc';
       var im = document.createElement('img');
       im.src = photo.getAttribute('src');
       im.alt = '';
-      AV.appendChild(im);
+      disc.appendChild(im);
+      var cut = document.createElement('img');
+      cut.className = 'av-cut';
+      cut.src = photo.getAttribute('data-cut') || im.src;
+      cut.alt = '';
+      AV.appendChild(disc);
+      AV.appendChild(cut);
     } else if (icon) {
       AV.appendChild(icon.cloneNode(true));
     }
