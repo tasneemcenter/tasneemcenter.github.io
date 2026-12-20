@@ -498,7 +498,7 @@ h4{font-size:21.8px;line-height:1.4}
 .ftr .grid{display:grid;grid-template-columns:1.5fr .9fr 1.2fr 1.2fr;gap:clamp(20px,3vw,44px)}
 .ftr .brand{margin-bottom:14px}
 .ftr .about{font-size:17.8px;color:var(--muted);line-height:1.8;max-width:34ch}
-.ftr h4{font-size:18.4px;font-weight:600;margin-bottom:14px}
+.ftr h3,.ftr h4{font-size:18.4px;font-weight:600;margin-bottom:14px}
 .ftr nav{display:flex;flex-direction:column;gap:10px}
 .ftr nav a{font-size:17.8px;color:var(--muted);transition:color .2s var(--ease)}
 .ftr nav a:hover{color:var(--green-d)}
