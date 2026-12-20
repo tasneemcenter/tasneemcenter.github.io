@@ -481,3 +481,72 @@
     box.appendChild(p);
   });
 })();
+
+
+/* ---------- بحث وفلترة في التخصصات والخدمات ---------- */
+(function () {
+  var DAYS = [['sat','السبت'],['sun','الأحد'],['mon','الاثنين'],['tue','الثلاثاء'],['wed','الأربعاء'],['thu','الخميس'],['fri','الجمعة']];
+  var KEY = {'السبت':'sat','الأحد':'sun','الاثنين':'mon','الثلاثاء':'tue','الأربعاء':'wed','الخميس':'thu','الجمعة':'fri'};
+  function norm(s) {
+    return (s || '').replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/\s+/g, ' ').toLowerCase().trim();
+  }
+  function mount(grid, opts) {
+    if (!grid || grid.getAttribute('data-filt')) return;
+    grid.setAttribute('data-filt', '1');
+    var cards = [].slice.call(grid.children);
+    var bar = document.createElement('div'); bar.className = 'filt';
+    var lab = document.createElement('label'); lab.className = 'filt-q';
+    lab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M16.2 16.2 20 20"/></svg>';
+    var inp = document.createElement('input');
+    inp.type = 'search'; inp.placeholder = opts.placeholder;
+    inp.setAttribute('aria-label', opts.placeholder);
+    lab.appendChild(inp); bar.appendChild(lab);
+
+    var active = '', dayWrap = null;
+    if (opts.days) {
+      dayWrap = document.createElement('div'); dayWrap.className = 'filt-days';
+      dayWrap.setAttribute('role', 'group'); dayWrap.setAttribute('aria-label', 'فلترة حسب اليوم');
+      [['', 'كل الأيام']].concat(DAYS).forEach(function (d) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip' + (d[0] === '' ? ' on' : '');
+        b.textContent = d[1];
+        b.addEventListener('click', function () {
+          active = d[0];
+          [].slice.call(dayWrap.children).forEach(function (x) { x.classList.toggle('on', x === b); });
+          apply();
+        });
+        dayWrap.appendChild(b);
+      });
+      bar.appendChild(dayWrap);
+    }
+    var empty = document.createElement('p');
+    empty.className = 'filt-empty';
+    empty.textContent = 'مفيش نتائج — جرّب كلمة تانية أو يوم تاني.';
+    empty.hidden = true;
+    grid.parentNode.insertBefore(bar, grid);
+    grid.parentNode.insertBefore(empty, grid.nextSibling);
+
+    function daysOf(card) {
+      if (!opts.days) return null;
+      var spec = card.getAttribute('data-spec') || '', out = {};
+      ((window.TSN_SCHED || {})[spec] || []).forEach(function (r) { var k = KEY[r[0]]; if (k) out[k] = 1; });
+      return out;
+    }
+    function apply() {
+      var q = norm(inp.value), shown = 0;
+      cards.forEach(function (c) {
+        var ok = !q || norm(c.textContent).indexOf(q) > -1;
+        if (ok && active) { var d = daysOf(c); ok = !!(d && d[active]); }
+        c.hidden = !ok;
+        if (ok) shown++;
+      });
+      empty.hidden = shown > 0;
+    }
+    inp.addEventListener('input', apply);
+    apply();
+  }
+  mount(document.querySelector('.spec-grid'), { placeholder: 'ابحث باسم التخصص أو الطبيب', days: true });
+  mount(document.querySelector('.svc-grid'), { placeholder: 'ابحث في الخدمات', days: false });
+})();
