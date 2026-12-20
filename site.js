@@ -156,7 +156,7 @@
         dLead.textContent = '';
         dLead.style.display = 'none';
       }
-      dWa.setAttribute('href', btn.getAttribute('data-wa') || '#');
+      dWa.setAttribute('href', (window.TSN_BOOK || function(){ return btn.getAttribute('data-wa') || '#'; })('201020110003', name, ''));
       document.body.classList.add('dlg-open');
       document.documentElement.classList.add('dlg-open');
       if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
@@ -286,7 +286,7 @@
       w.appendChild(b); w.appendChild(p1); w.appendChild(p2); I.appendChild(w);
     });
     B.textContent = d.book;
-    WA.setAttribute('href', 'https://wa.me/201020110003?text=' + encodeURIComponent('عايز أعرف أكتر عن: ' + d.t));
+    WA.setAttribute('href', (window.TSN_BOOK || function(){ return '#'; })('201020110003', d.t, ''));
     document.body.classList.add('dlg-open');
     document.documentElement.classList.add('dlg-open');
     if (typeof dlg.showModal === 'function') { dlg.showModal(); } else { dlg.setAttribute('open', ''); }
@@ -370,7 +370,7 @@
       LIST.appendChild(li);
     });
     WRAP.style.display = rows.length ? '' : 'none';
-    WA.href = 'https://wa.me/201020110003?text=' + encodeURIComponent('عايز أحجز مع ' + name);
+    WA.href = (window.TSN_BOOK || function(){ return '#'; })('201020110003', SP.textContent.trim(), name);
   }
 
   function open(card) {
@@ -423,5 +423,61 @@
     document.body.classList.remove('dlg-open');
     document.documentElement.classList.remove('dlg-open');
     if (opener) opener.focus();
+  });
+})();
+
+/* ---------- رسالة واتساب جاهزة للحجز (الاسم/التخصص/الطبيب/اليوم/الفترة) ---------- */
+(function () {
+  function build(spec, doc) {
+    var L = ['مرحبًا، أرغب في طلب حجز موعد في مركز تسنيم الطبي.'];
+    L.push('الاسم:');
+    L.push('التخصص المطلوب:' + (spec ? ' ' + spec : ''));
+    L.push('اسم الطبيب (إن وجد):' + (doc ? ' ' + doc : ''));
+    L.push('اليوم المناسب:');
+    L.push('الفترة المناسبة:');
+    L.push('برجاء إفادتي بالمواعيد المتاحة وتأكيد الحجز. شكرًا لكم.');
+    return L.join('\n');
+  }
+  window.TSN_BOOK = function (phone, spec, doc) {
+    return 'https://wa.me/' + (phone || '201020110003') + '?text=' + encodeURIComponent(build(spec, doc));
+  };
+
+  function context(el) {
+    var spec = '', doc = '';
+    var card = el.closest('.doc');
+    if (card) {
+      var b = card.querySelector('b');
+      doc = b ? b.textContent.trim() : '';
+      var sp = card.querySelector('.sp');
+      spec = sp ? sp.textContent.trim() : '';
+    }
+    var svc = el.closest('.svc');
+    if (svc) {
+      var h = svc.querySelector('h3');
+      if (h) spec = h.textContent.trim();
+    }
+    var spc = el.closest('.spec');
+    if (spc) spec = spc.getAttribute('data-spec') || spec;
+    return { spec: spec, doc: doc };
+  }
+
+  function relink() {
+    [].slice.call(document.querySelectorAll('a[href*="wa.me/"]')).forEach(function (a) {
+      if (a.id === 'rateSend' || a.hasAttribute('data-keep')) return;
+      var m = (a.getAttribute('href') || '').match(/wa\.me\/(\d+)/);
+      if (!m) return;
+      var c = context(a);
+      a.setAttribute('href', window.TSN_BOOK(m[1], c.spec, c.doc));
+    });
+  }
+  relink();
+
+  /* تنبيه داخل نوافذ التفاصيل: فتح واتساب مش تأكيد */
+  [].slice.call(document.querySelectorAll('dialog .dlg-in')).forEach(function (box) {
+    if (box.querySelector('.wa-note')) return;
+    var p = document.createElement('p');
+    p.className = 'wa-note';
+    p.textContent = 'فتح واتساب مش تأكيد حجز — فريق المركز هو اللي بيأكد الموعد.';
+    box.appendChild(p);
   });
 })();
