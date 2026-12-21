@@ -528,16 +528,40 @@
     grid.parentNode.insertBefore(bar, grid);
     grid.parentNode.insertBefore(empty, grid.nextSibling);
 
+    function doctorsOf(spec) {
+      var out = [];
+      ((window.TSN_SCHED || {})[spec] || []).forEach(function (r) { if (r[1]) out.push(r[1]); });
+      return out;
+    }
     function daysOf(card) {
       if (!opts.days) return null;
-      var spec = card.getAttribute('data-spec') || '', out = {};
+      var out = {};
+      if (opts.kind === 'doc') {
+        var b = card.querySelector('b');
+        var nm = b ? b.textContent.trim() : '';
+        Object.keys(window.TSN_SCHED || {}).forEach(function (sp) {
+          ((window.TSN_SCHED || {})[sp] || []).forEach(function (r) {
+            if (r[1] === nm) { var k2 = KEY[r[0]]; if (k2) out[k2] = 1; }
+          });
+        });
+        return out;
+      }
+      var spec = card.getAttribute('data-spec') || '';
       ((window.TSN_SCHED || {})[spec] || []).forEach(function (r) { var k = KEY[r[0]]; if (k) out[k] = 1; });
       return out;
+    }
+    function searchText(card) {
+      var t = card.textContent;
+      if (opts.kind === 'spec') {
+        var spec = card.getAttribute('data-spec') || '';
+        doctorsOf(spec).forEach(function (n) { t += ' ' + n; });
+      }
+      return t;
     }
     function apply() {
       var q = norm(inp.value), shown = 0;
       cards.forEach(function (c) {
-        var ok = !q || norm(c.textContent).indexOf(q) > -1;
+        var ok = !q || norm(searchText(c)).indexOf(q) > -1;
         if (ok && active) { var d = daysOf(c); ok = !!(d && d[active]); }
         c.hidden = !ok;
         if (ok) shown++;
@@ -547,6 +571,7 @@
     inp.addEventListener('input', apply);
     apply();
   }
-  mount(document.querySelector('.spec-grid'), { placeholder: 'ابحث باسم التخصص أو الطبيب', days: true });
-  mount(document.querySelector('.svc-grid'), { placeholder: 'ابحث في الخدمات', days: false });
+  mount(document.querySelector('.spec-grid'), { placeholder: 'ابحث باسم التخصص أو الطبيب', days: true, kind: 'spec' });
+  mount(document.querySelector('.team-grid'), { placeholder: 'ابحث باسم الطبيب أو التخصص', days: true, kind: 'doc' });
+  mount(document.querySelector('.svc-grid'), { placeholder: 'ابحث في الخدمات', days: false, kind: 'svc' });
 })();
