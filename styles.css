@@ -827,3 +827,26 @@ button.link-arrow:focus-visible{outline:2px solid var(--purple);outline-offset:4
 @media (max-width:640px){.filt{gap:10px}.filt-days{width:100%;flex-wrap:wrap;overflow:visible;padding-bottom:0}.chip{padding:9px 12px;font-size:14px}}
 /* الفلترة: العناصر المخفية تختفي فعلاً حتى لو الكارت display:grid/flex */
 .spec-grid > [hidden],.svc-grid > [hidden],.team-grid > [hidden]{display:none!important}
+
+
+/* ===== مقالات طبية ===== */
+.art-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:clamp(14px,1.8vw,22px)}
+.art-card{
+  display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);
+  border-radius:var(--r-lg);padding:clamp(18px,2.2vw,26px);box-shadow:var(--sh-1);text-decoration:none;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease);
+}
+.art-card:hover{transform:translateY(-3px);box-shadow:var(--sh-2);border-color:#CFE3DD}
+.art-card .k{font-size:14.6px;font-weight:600;color:var(--teal)}
+.art-card h3{font-size:clamp(18.6px,1.9vw,21.6px);line-height:1.5;color:var(--ink);margin:0}
+.art-card p{font-size:16.8px;line-height:1.8;color:var(--muted);margin:0}
+.art-card .more{margin-top:auto;padding-top:6px;font-size:15.6px;font-weight:600;color:var(--green-d)}
+.art-meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+.art-note{
+  background:var(--soft);border:1px solid var(--line);border-radius:16px;
+  padding:14px 18px;font-size:16.2px;line-height:1.85;color:#44505E;max-width:72ch;
+}
+.prose ul{margin:0 0 18px;padding-inline-start:24px;list-style:disc outside}
+.prose li{font-size:16.5px;line-height:1.9;color:#44505E;margin-bottom:7px;padding-inline-start:2px}
+.prose li::marker{color:var(--green)}
+.prose .art-back{margin-top:26px;font-size:16.5px}
