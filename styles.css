@@ -911,3 +911,41 @@ button.link-arrow:focus-visible{outline:2px solid var(--purple);outline-offset:4
 }
 .calc .out b{font-size:23px;color:var(--green-d)}
 .calc .out .lbl{font-weight:600;color:var(--purple)}
+
+/* ===== صفحة الطبيب ===== */
+.dr-page{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(20px,3vw,44px);align-items:start}
+.dr-h{font-size:clamp(20px,2.1vw,24px);margin:0 0 16px}
+.dr-sched{display:flex;flex-direction:column;gap:9px}
+.dr-sched li{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 16px;font-size:17.4px;
+}
+.dr-sched li span{color:var(--muted)}
+.dr-sched li b{font-weight:600;color:var(--ink)}
+
+/* ===== بحث بالأعراض ===== */
+.symp{
+  background:linear-gradient(150deg,#F1F8F6 0%,#EEF3FB 100%);
+  border:1px solid var(--line);border-radius:var(--r-lg);
+  padding:clamp(18px,2.4vw,30px);box-shadow:var(--sh-1);
+}
+.symp h2{font-size:clamp(20px,2.2vw,26px);margin:10px 0 10px}
+.symp .lead{max-width:62ch}
+.symp-q{margin-top:16px}
+.symp-res{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.symp-item{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+}
+.symp-item b{font-size:18px}
+.symp-item a{margin-inline-start:auto;font-size:15.6px;font-weight:600;color:var(--green-d);white-space:nowrap}
+.symp-empty{font-size:17px;color:var(--muted);line-height:1.85}
+.symp-alert{
+  margin-top:14px;background:#fff;border:2px solid var(--purple);border-radius:18px;
+  padding:clamp(14px,2vw,20px);box-shadow:var(--sh-1);
+}
+.symp-alert[hidden]{display:none!important}
+.symp-alert .num{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:700;color:var(--purple);line-height:1;margin:0 0 8px}
+.symp-alert b{display:block;font-size:clamp(17px,1.9vw,20px);color:var(--ink);margin-bottom:6px;line-height:1.5}
+.symp-alert p{font-size:16.2px;line-height:1.8;color:#44505E;margin:0}
+@media (max-width:899px){.dr-page{grid-template-columns:1fr}}
