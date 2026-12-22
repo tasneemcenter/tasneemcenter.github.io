@@ -574,4 +574,123 @@
   mount(document.querySelector('.spec-grid'), { placeholder: 'ابحث باسم التخصص أو الطبيب', days: true, kind: 'spec' });
   mount(document.querySelector('.team-grid'), { placeholder: 'ابحث باسم الطبيب أو التخصص', days: true, kind: 'doc' });
   mount(document.querySelector('.svc-grid'), { placeholder: 'ابحث في الخدمات', days: false, kind: 'svc' });
+
+/* ===== عيادات النهاردة ===== */
+(function () {
+  var box = document.getElementById('todayBox');
+  if (!box) return;
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ad(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
+  function toEn(str) { return String(str).replace(/[٠-٩]/g, function (d) { return AR.indexOf(d); }); }
+  function fmt(mins) {
+    mins = ((mins % 1440) + 1440) % 1440;
+    var h = Math.floor(mins / 60), m = mins % 60, ap = h >= 12 ? 'م' : 'ص', h12 = h % 12;
+    if (h12 === 0) h12 = 12;
+    return ad(h12) + ':' + (m < 10 ? '٠' : '') + ad(m) + ' ' + ap;
+  }
+  function parseRange(str) {
+    var parts = String(str).split('–');
+    var ap = /ص\s*$/.test(str) ? 'ص' : 'م';
+    function one(t) {
+      var m = toEn(t).match(/(\d{1,2})\s*:\s*(\d{2})/);
+      return m ? { h: +m[1], m: +m[2] } : null;
+    }
+    function abs(o, isEnd) {
+      if (!o) return null;
+      var h = o.h;
+      if (ap === 'م') return (h < 12 ? h + 12 : h) * 60 + o.m;
+      if (h === 12) return (isEnd ? 24 * 60 : 0) + o.m;
+      return h * 60 + o.m;
+    }
+    var a = one(parts[0]);
+    if (parts.length < 2) { var st = abs(a); return { start: st, end: st + 60, single: true }; }
+    var b = one(parts[1]);
+    var start = abs(a), end = abs(b, true);
+    if (end <= start) end += 1440;
+    return { start: start, end: end, single: false };
+  }
+  var DAYS = { Sat: 'السبت', Sun: 'الأحد', Mon: 'الاثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس', Fri: 'الجمعة' };
+  function cairoNow() {
+    var p = new Intl.DateTimeFormat('en-US', { timeZone: 'Africa/Cairo', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    var o = {}; p.forEach(function (x) { o[x.type] = x.value; });
+    return { day: DAYS[o.weekday] || '', mins: (+o.hour % 24) * 60 + (+o.minute) };
+  }
+  var listEl = document.getElementById('todayList');
+  var dayEl = document.getElementById('todayDay');
+  var liveEl = document.getElementById('todayLive');
+  function render() {
+    var now = cairoNow(), today = now.day, mins = now.mins, items = [];
+    Object.keys(window.TSN_SCHED).forEach(function (spec) {
+      (window.TSN_SCHED[spec] || []).forEach(function (row) {
+        if (row[0] !== today) return;
+        var r = parseRange(row[2]);
+        if (!r) return;
+        items.push({ spec: spec, doc: row[1], time: row[2], start: r.start, end: r.end });
+      });
+    });
+    items.sort(function (a, b) { return a.start - b.start; });
+    if (dayEl) dayEl.textContent = today ? ('— ' + today) : '';
+    var running = items.filter(function (it) { return it.start <= mins && mins < it.end; });
+    var next = items.filter(function (it) { return it.start > mins; })[0];
+    var html = '';
+    if (running.length) {
+      if (liveEl) liveEl.hidden = false;
+      running.forEach(function (it) {
+        html += '<div class="today-row"><b>' + it.doc + '</b><span class="sp">' + it.spec + '</span><span class="tm">لحد ' + fmt(it.end) + '</span></div>';
+      });
+    } else {
+      if (liveEl) liveEl.hidden = true;
+      if (next) {
+        html += '<div class="today-next">مفيش عيادة شغالة دلوقتي — أقرب عيادة النهاردة الساعة ' + fmt(next.start) + '.</div>';
+        html += '<div class="today-row"><b>' + next.doc + '</b><span class="sp">' + next.spec + '</span><span class="tm">' + fmt(next.start) + ' – ' + fmt(next.end) + '</span></div>';
+      } else {
+        html += '<div class="today-empty">مفيش عيادات تانية النهاردة. شوف جدول الأسبوع كامل من صفحة التواصل.</div>';
+      }
+    }
+    if (listEl) listEl.innerHTML = html;
+  }
+  function start() {
+    if (!window.TSN_SCHED) { setTimeout(start, 120); return; }
+    render();
+    setInterval(render, 60000);
+  }
+  start();
+  window.addEventListener('load', function () { if (window.TSN_SCHED) render(); });
+})();
+
+/* ===== شارك الموقع ===== */
+(function () {
+  var url = location.origin + '/';
+  var text = 'موقع مركز تسنيم الطبي — عيادات في كل التخصصات في الإسكندرية: ' + url;
+  var links = document.querySelectorAll('.share-wa');
+  for (var i = 0; i < links.length; i++) links[i].href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  var btns = document.querySelectorAll('.share-copy');
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener('click', function () {
+      var label = b.getAttribute('data-label') || b.textContent;
+      b.setAttribute('data-label', label);
+      function done() {
+        b.textContent = 'اتنسخ ✓'; b.classList.add('ok');
+        setTimeout(function () { b.textContent = label; b.classList.remove('ok'); }, 1900);
+      }
+      function fallback() {
+        var t = document.createElement('textarea');
+        t.value = url; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+        document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(t);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fallback);
+      else fallback();
+    });
+  });
+})();
+
+/* ===== PWA ===== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  });
+}
+
 })();
