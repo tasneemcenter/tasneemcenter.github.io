@@ -950,8 +950,9 @@ button.link-arrow:focus-visible{outline:2px solid var(--purple);outline-offset:4
 .symp-alert p{font-size:16.2px;line-height:1.8;color:#44505E;margin:0}
 @media (max-width:899px){.dr-page{grid-template-columns:1fr}}
 
-/* nav fit with 9 items on mid-size desktops */
-@media (min-width:1081px) and (max-width:1420px){
-  .nav{gap:13px}
-  .nav a{font-size:16.8px}
+/* keep the 9-item nav on one line on mid-size desktops */
+@media (min-width:1081px) and (max-width:1460px){
+  .hdr .nav{flex-wrap:nowrap;gap:9px}
+  .hdr .nav a{font-size:15.2px;white-space:nowrap}
+  .hdr .brand b{font-size:17px}
 }
