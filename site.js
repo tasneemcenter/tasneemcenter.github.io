@@ -647,6 +647,12 @@
         html += '<div class="today-empty">مفيش عيادات تانية النهاردة. شوف جدول الأسبوع كامل من صفحة التواصل.</div>';
       }
     }
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var fromCache = !!(nav && nav.transferSize === 0 && nav.duration > 0);
+    if (!navigator.onLine || fromCache) {
+      html = '<div class="symp-alert" style="margin:0 0 12px"><b>إنت بتشوف نسخة محفوظة من الصفحة</b>'
+        + '<p>المواعيد اللي تحت دي من آخر تحديث، ومش تأكيد إن العيادة شغالة دلوقتي. لو محتاج تتأكد، افتح الصفحة والنت شغال أو كلّم المركز على واتساب.</p></div>' + html;
+    }
     if (listEl) listEl.innerHTML = html;
   }
   function start() {
@@ -660,14 +666,22 @@
 
 /* ===== شارك الموقع ===== */
 (function () {
-  var url = location.origin + '/';
-  var text = 'موقع مركز تسنيم الطبي — عيادات في كل التخصصات في الإسكندرية: ' + url;
+  var siteUrl = location.origin + '/';
+  var pageUrl = location.origin + location.pathname;
+  function urlFor(el) {
+    var box = el.closest ? el.closest('.share') : null;
+    return (box && box.getAttribute('data-share') === 'page') ? pageUrl : siteUrl;
+  }
   var links = document.querySelectorAll('.share-wa');
-  for (var i = 0; i < links.length; i++) links[i].href = 'https://wa.me/?text=' + encodeURIComponent(text);
+  for (var i = 0; i < links.length; i++) {
+    var u = urlFor(links[i]);
+    links[i].href = 'https://wa.me/?text=' + encodeURIComponent('مركز تسنيم الطبي: ' + u);
+  }
   var btns = document.querySelectorAll('.share-copy');
   Array.prototype.forEach.call(btns, function (b) {
     b.addEventListener('click', function () {
       var label = b.getAttribute('data-label') || b.textContent;
+      var url = urlFor(b);
       b.setAttribute('data-label', label);
       function done() {
         b.textContent = 'اتنسخ ✓'; b.classList.add('ok');
