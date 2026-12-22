@@ -208,7 +208,7 @@
     else if(s>=120){cat='مرتفع قليلاً';adv='راقب القراءات في أوقات مختلفة وسجّلها قبل زيارة الطبيب.';}
     else if(s<90||d<60){cat='قراءة واطية';adv='لو معاك دوخة أو إغماء أو تعب شديد، كلّم الطبيب.';}
     else {cat='في النطاق الطبيعي';adv='كمّل متابعة عادية لو الطبيب طالب منك قياس.';}
-    PO.innerHTML='<b>'+s+' / '+d+'</b><br>التصنيف: '+cat+'<br><span class="lbl">'+adv+'</span>';
+    PO.innerHTML='<b dir="ltr" style="display:inline-block">'+s+' / '+d+'</b><br>التصنيف: '+cat+'<br><span class="lbl">'+adv+'</span>';
   }
   [W,H].forEach(function(el){el.addEventListener('input',bmi);});
   [S,D].forEach(function(el){el.addEventListener('input',bp);});
